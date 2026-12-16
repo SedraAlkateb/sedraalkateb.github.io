@@ -200,23 +200,28 @@
             Offline-first app for 200+ medical reps and 40+ managers across
             cities: visits, samples, prescriptions.
           </p>
-          <details>
-            <summary>Project details</summary>
-            <dl>
-              <dt>Role</dt>
-              <dd>Main developer and project lead in a small team</dd>
-              <dt>Tech</dt>
-              <dd>Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Freezed · Firebase · Codemagic</dd>
-            </dl>
-            <ul>
-              <li>Clean Architecture + BLoC with ~100 use cases.</li>
-              <li>Encrypted SQLCipher DB synced with the REST API; Crashlytics logs trace failed sync uploads.</li>
-              <li>Released on the App Store as an internal app (Android distributed in-house); 4 roles, Arabic/English.</li>
-            </ul>
-          </details>
+          <button type="button" class="details-button" popovertarget="d-domina">Project details</button>
           <p>
             <a href="https://github.com/SedraAlkateb/domina-app-case-study" target="_blank" rel="noopener">Case study</a>
           </p>
+        </div>
+        <!-- Opens above the page (popover), so the other cards never move -->
+        <div id="d-domina" class="project-details" popover role="dialog" aria-labelledby="d-domina-title">
+          <button type="button" class="panel-close" popovertarget="d-domina" popovertargetaction="hide">
+            <span class="visually-hidden">Close details</span>
+          </button>
+          <h4 id="d-domina-title">Domina App <span>Medical field-force platform</span></h4>
+          <dl>
+            <dt>Role</dt>
+            <dd>Main developer and project lead in a small team</dd>
+            <dt>Tech</dt>
+            <dd>Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Freezed · Firebase · Codemagic</dd>
+          </dl>
+          <ul>
+            <li>Clean Architecture + BLoC with ~100 use cases.</li>
+            <li>Encrypted SQLCipher DB synced with the REST API; Crashlytics logs trace failed sync uploads.</li>
+            <li>Released on the App Store as an internal app (Android distributed in-house); 4 roles, Arabic/English.</li>
+          </ul>
         </div>
       </article>
 
@@ -254,22 +259,27 @@
             Built solo; used at 5+ medical conferences with 10+ surveys:
             no-code surveys, attendance, analytics.
           </p>
-          <details>
-            <summary>Project details</summary>
-            <dl>
-              <dt>Role</dt>
-              <dd>Solo developer</dd>
-              <dt>Tech</dt>
-              <dd>Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Gemini API · fl_chart</dd>
-            </dl>
-            <ul>
-              <li>Dynamic form engine with 15+ question types, per-survey themes and time limits.</li>
-              <li>Gemini AI summaries, statistics dashboards and Excel export; works offline with encrypted SQLite.</li>
-            </ul>
-          </details>
+          <button type="button" class="details-button" popovertarget="d-doforma">Project details</button>
           <p>
             <a href="https://github.com/SedraAlkateb/doforma-case-study" target="_blank" rel="noopener">Case study</a>
           </p>
+        </div>
+        <!-- Opens above the page (popover), so the other cards never move -->
+        <div id="d-doforma" class="project-details" popover role="dialog" aria-labelledby="d-doforma-title">
+          <button type="button" class="panel-close" popovertarget="d-doforma" popovertargetaction="hide">
+            <span class="visually-hidden">Close details</span>
+          </button>
+          <h4 id="d-doforma-title">DoForma <span>Conference &amp; dynamic survey platform</span></h4>
+          <dl>
+            <dt>Role</dt>
+            <dd>Solo developer</dd>
+            <dt>Tech</dt>
+            <dd>Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Gemini API · fl_chart</dd>
+          </dl>
+          <ul>
+            <li>Dynamic form engine with 15+ question types, per-survey themes and time limits.</li>
+            <li>Gemini AI summaries, statistics dashboards and Excel export; works offline with encrypted SQLite.</li>
+          </ul>
         </div>
       </article>
 
@@ -311,25 +321,30 @@
           <h3 id="p-jari">JARI <span>Neighborhood social app</span></h3>
           <p>Freelance · Ongoing · Google Play release in progress</p>
           <p>Location-based social app: 3D map, events, chat, guest mode.</p>
-          <details>
-            <summary>Project details</summary>
-            <dl>
-              <dt>Role</dt>
-              <dd>Flutter developer (freelance)</dd>
-              <dt>Tech</dt>
-              <dd>Flutter · Riverpod · go_router · Dio · Freezed · Mapbox</dd>
-            </dl>
-            <ul>
-              <li>Feature-first Clean Architecture with Riverpod 3, go_router auth/guest guards and 3 build flavors.</li>
-              <li>Dio interceptors (auth, language, connectivity) with single-flight token refresh and request replay.</li>
-              <li>Mapbox 3D map with GLB building models; cut paid API calls by moving search to the backend.</li>
-            </ul>
-          </details>
+          <button type="button" class="details-button" popovertarget="d-jari">Project details</button>
           <p>
             <a href="https://drive.google.com/file/d/1vck6bPZVyMIqzGgqBPM9kt9x-rOHMeJn/view?usp=sharing" target="_blank" rel="noopener">Demo video</a>
             ·
             <a href="https://github.com/SedraAlkateb/jari-case-study" target="_blank" rel="noopener">Case study</a>
           </p>
+        </div>
+        <!-- Opens above the page (popover), so the other cards never move -->
+        <div id="d-jari" class="project-details" popover role="dialog" aria-labelledby="d-jari-title">
+          <button type="button" class="panel-close" popovertarget="d-jari" popovertargetaction="hide">
+            <span class="visually-hidden">Close details</span>
+          </button>
+          <h4 id="d-jari-title">JARI <span>Neighborhood social app</span></h4>
+          <dl>
+            <dt>Role</dt>
+            <dd>Flutter developer (freelance)</dd>
+            <dt>Tech</dt>
+            <dd>Flutter · Riverpod · go_router · Dio · Freezed · Mapbox</dd>
+          </dl>
+          <ul>
+            <li>Feature-first Clean Architecture with Riverpod 3, go_router auth/guest guards and 3 build flavors.</li>
+            <li>Dio interceptors (auth, language, connectivity) with single-flight token refresh and request replay.</li>
+            <li>Mapbox 3D map with GLB building models; cut paid API calls by moving search to the backend.</li>
+          </ul>
         </div>
       </article>
 

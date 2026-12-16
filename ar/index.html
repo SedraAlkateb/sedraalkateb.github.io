@@ -198,23 +198,28 @@
             تطبيق يعمل دون اتصال لأكثر من 200 مندوب طبي و40 مديراً في مدن مختلفة:
             الزيارات والعينات والوصفات الطبية.
           </p>
-          <details>
-            <summary>تفاصيل المشروع</summary>
-            <dl>
-              <dt>الدور</dt>
-              <dd>المطوّرة الرئيسية وقائدة المشروع ضمن فريق صغير</dd>
-              <dt>التقنيات</dt>
-              <dd><span dir="ltr">Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Freezed · Firebase · Codemagic</span></dd>
-            </dl>
-            <ul>
-              <li>Clean Architecture مع BLoC وحوالي 100 حالة استخدام (use case).</li>
-              <li>قاعدة بيانات SQLCipher مشفّرة تتزامن مع REST API، وسجلات Crashlytics تتتبّع عمليات المزامنة الفاشلة.</li>
-              <li>نُشر على App Store كتطبيق داخلي (ونسخة Android توزَّع داخل الشركة)، بأربعة أدوار، بالعربية والإنكليزية.</li>
-            </ul>
-          </details>
+          <button type="button" class="details-button" popovertarget="d-domina">تفاصيل المشروع</button>
           <p>
             <a href="https://github.com/SedraAlkateb/domina-app-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
           </p>
+        </div>
+        <!-- Opens above the page (popover), so the other cards never move -->
+        <div id="d-domina" class="project-details" popover role="dialog" aria-labelledby="d-domina-title">
+          <button type="button" class="panel-close" popovertarget="d-domina" popovertargetaction="hide">
+            <span class="visually-hidden">إغلاق التفاصيل</span>
+          </button>
+          <h4 id="d-domina-title">Domina App <span>منصة الفريق الطبي الميداني</span></h4>
+          <dl>
+            <dt>الدور</dt>
+            <dd>المطوّرة الرئيسية وقائدة المشروع ضمن فريق صغير</dd>
+            <dt>التقنيات</dt>
+            <dd><span dir="ltr">Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Freezed · Firebase · Codemagic</span></dd>
+          </dl>
+          <ul>
+            <li>Clean Architecture مع BLoC وحوالي 100 حالة استخدام (use case).</li>
+            <li>قاعدة بيانات SQLCipher مشفّرة تتزامن مع REST API، وسجلات Crashlytics تتتبّع عمليات المزامنة الفاشلة.</li>
+            <li>نُشر على App Store كتطبيق داخلي (ونسخة Android توزَّع داخل الشركة)، بأربعة أدوار، بالعربية والإنكليزية.</li>
+          </ul>
         </div>
       </article>
 
@@ -252,22 +257,27 @@
             بنيتُها وحدي، واستُخدمت في أكثر من 5 مؤتمرات طبية بأكثر من 10 استبيانات:
             استبيانات بلا كود، وتسجيل الحضور، والتحليلات.
           </p>
-          <details>
-            <summary>تفاصيل المشروع</summary>
-            <dl>
-              <dt>الدور</dt>
-              <dd>مطوّرة وحيدة</dd>
-              <dt>التقنيات</dt>
-              <dd><span dir="ltr">Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Gemini API · fl_chart</span></dd>
-            </dl>
-            <ul>
-              <li>محرك نماذج ديناميكي بأكثر من 15 نوعاً من الأسئلة، مع تصميم ووقت محدد لكل استبيان.</li>
-              <li>ملخصات بالذكاء الاصطناعي عبر Gemini، ولوحات إحصائيات، وتصدير إلى Excel، ويعمل دون اتصال مع SQLite مشفّرة.</li>
-            </ul>
-          </details>
+          <button type="button" class="details-button" popovertarget="d-doforma">تفاصيل المشروع</button>
           <p>
             <a href="https://github.com/SedraAlkateb/doforma-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
           </p>
+        </div>
+        <!-- Opens above the page (popover), so the other cards never move -->
+        <div id="d-doforma" class="project-details" popover role="dialog" aria-labelledby="d-doforma-title">
+          <button type="button" class="panel-close" popovertarget="d-doforma" popovertargetaction="hide">
+            <span class="visually-hidden">إغلاق التفاصيل</span>
+          </button>
+          <h4 id="d-doforma-title">DoForma <span>منصة المؤتمرات والاستبيانات الديناميكية</span></h4>
+          <dl>
+            <dt>الدور</dt>
+            <dd>مطوّرة وحيدة</dd>
+            <dt>التقنيات</dt>
+            <dd><span dir="ltr">Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Gemini API · fl_chart</span></dd>
+          </dl>
+          <ul>
+            <li>محرك نماذج ديناميكي بأكثر من 15 نوعاً من الأسئلة، مع تصميم ووقت محدد لكل استبيان.</li>
+            <li>ملخصات بالذكاء الاصطناعي عبر Gemini، ولوحات إحصائيات، وتصدير إلى Excel، ويعمل دون اتصال مع SQLite مشفّرة.</li>
+          </ul>
         </div>
       </article>
 
@@ -309,25 +319,30 @@
           <h3 id="p-jari">JARI <span>تطبيق اجتماعي للحيّ</span></h3>
           <p>عمل حر · قيد التطوير · النشر على Google Play جارٍ</p>
           <p>تطبيق اجتماعي قائم على الموقع: خريطة ثلاثية الأبعاد، وفعاليات، ومحادثة، ووضع الضيف.</p>
-          <details>
-            <summary>تفاصيل المشروع</summary>
-            <dl>
-              <dt>الدور</dt>
-              <dd>مطوّرة Flutter (عمل حر)</dd>
-              <dt>التقنيات</dt>
-              <dd><span dir="ltr">Flutter · Riverpod · go_router · Dio · Freezed · Mapbox</span></dd>
-            </dl>
-            <ul>
-              <li>Clean Architecture مقسّمة حسب الميزات مع Riverpod 3، وحماية المسارات عبر go_router للمستخدم والضيف، و3 نسخ بناء (build flavors).</li>
-              <li>معترضات Dio (interceptors) للمصادقة واللغة والاتصال، مع تحديث الرمز (token) مرة واحدة فقط وإعادة إرسال الطلبات.</li>
-              <li>خريطة Mapbox ثلاثية الأبعاد بنماذج مبانٍ GLB، وتقليل استدعاءات API المدفوعة بنقل البحث إلى الخادم.</li>
-            </ul>
-          </details>
+          <button type="button" class="details-button" popovertarget="d-jari">تفاصيل المشروع</button>
           <p>
             <a href="https://drive.google.com/file/d/1vck6bPZVyMIqzGgqBPM9kt9x-rOHMeJn/view?usp=sharing" target="_blank" rel="noopener">فيديو العرض</a>
             ·
             <a href="https://github.com/SedraAlkateb/jari-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
           </p>
+        </div>
+        <!-- Opens above the page (popover), so the other cards never move -->
+        <div id="d-jari" class="project-details" popover role="dialog" aria-labelledby="d-jari-title">
+          <button type="button" class="panel-close" popovertarget="d-jari" popovertargetaction="hide">
+            <span class="visually-hidden">إغلاق التفاصيل</span>
+          </button>
+          <h4 id="d-jari-title">JARI <span>تطبيق اجتماعي للحيّ</span></h4>
+          <dl>
+            <dt>الدور</dt>
+            <dd>مطوّرة Flutter (عمل حر)</dd>
+            <dt>التقنيات</dt>
+            <dd><span dir="ltr">Flutter · Riverpod · go_router · Dio · Freezed · Mapbox</span></dd>
+          </dl>
+          <ul>
+            <li>Clean Architecture مقسّمة حسب الميزات مع Riverpod 3، وحماية المسارات عبر go_router للمستخدم والضيف، و3 نسخ بناء (build flavors).</li>
+            <li>معترضات Dio (interceptors) للمصادقة واللغة والاتصال، مع تحديث الرمز (token) مرة واحدة فقط وإعادة إرسال الطلبات.</li>
+            <li>خريطة Mapbox ثلاثية الأبعاد بنماذج مبانٍ GLB، وتقليل استدعاءات API المدفوعة بنقل البحث إلى الخادم.</li>
+          </ul>
         </div>
       </article>
 

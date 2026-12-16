@@ -243,7 +243,8 @@ body > header > a {
 
 /* Round icon buttons: open menu, close menu */
 .menu-button,
-.menu-close {
+.menu-close,
+.panel-close {
   display: grid;
   place-items: center;
   flex: none;
@@ -267,7 +268,9 @@ body > header > a {
 
 /* Close icon: the same two lines, turned into an X */
 .menu-close::before,
-.menu-close::after {
+.menu-close::after,
+.panel-close::before,
+.panel-close::after {
   content: "";
   grid-area: 1 / 1;
   inline-size: 1rem;
@@ -276,7 +279,8 @@ body > header > a {
   transform: rotate(45deg);
 }
 
-.menu-close::after {
+.menu-close::after,
+.panel-close::after {
   transform: rotate(-45deg);
 }
 
@@ -784,8 +788,7 @@ body > footer address li + li a {
 }
 
 .project-featured h3 span,
-.project-featured h3 + p,
-.project-featured dt {
+.project-featured h3 + p {
   color: var(--cover-muted);
 }
 
@@ -848,72 +851,178 @@ body > footer address li + li a {
 }
 
 
-/* ---------- 11. Project details (<details>) ---------- */
+/* ---------- 11. Project details: a panel above the page ---------- */
+/* The button opens a popover, so opening details never changes the size
+   of any card. Phones: a bottom sheet that slides up (like in an app).
+   From 720px: a centered window. Both close with ×, Esc or a tap outside. */
 
-details {
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
-}
-
-.project-featured details {
-  border-color: rgb(255 255 255 / 0.16);
-}
-
-summary {
+/* The button in the card: a full-width row with a + sign */
+.details-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  inline-size: 100%;
+  padding: 0.75rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
-  list-style: none;
+  text-align: start;
   cursor: pointer;
 }
 
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary::after {
+.details-button::after {
   content: "+";
   font-size: 1.25rem;
   line-height: 1;
   transition: transform var(--dur) var(--ease);
 }
 
-details[open] > summary::after {
-  transform: rotate(45deg);
+.project-featured .details-button {
+  border-top-color: rgb(255 255 255 / 0.16);
 }
 
-details > :not(summary) {
-  margin-top: 0.875rem;
+/* The panel itself. Inside @supports: an old browser without popover
+   simply shows the details under the card, as normal content. */
+@supports selector(:popover-open) {
+  .project-details {
+    position: fixed;
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: 85vh;
+    max-block-size: 85dvh;
+    margin: 0;
+    padding: 0.75rem 1.5rem 2rem;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: 1rem;
+    border: 0;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--surface);
+    color: var(--text);
+    transform: translateY(100%);
+    transition:
+      transform 380ms var(--ease),
+      display 380ms allow-discrete,
+      overlay 380ms allow-discrete;
+  }
+
+  .project-details:popover-open {
+    display: flex;
+    transform: translateY(0);
+  }
+
+  @starting-style {
+    .project-details:popover-open {
+      transform: translateY(100%);
+    }
+  }
+
+  .project-details::backdrop {
+    background: rgb(0 0 0 / 0.45);
+    opacity: 0;
+    transition:
+      opacity 320ms var(--ease),
+      display 320ms allow-discrete,
+      overlay 320ms allow-discrete;
+  }
+
+  .project-details:popover-open::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .project-details:popover-open::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* From 720px: a window in the middle of the screen that grows in softly */
+  @media (min-width: 720px) {
+    .project-details {
+      inset: 0;
+      inline-size: min(36rem, calc(100% - 3rem));
+      block-size: fit-content;
+      max-block-size: min(80vh, 42rem);
+      margin: auto;
+      padding: 1rem 2rem 2rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+      transition:
+        transform 300ms var(--ease),
+        opacity 300ms var(--ease),
+        display 300ms allow-discrete,
+        overlay 300ms allow-discrete;
+    }
+
+    .project-details:popover-open {
+      opacity: 1;
+      transform: none;
+    }
+
+    @starting-style {
+      .project-details:popover-open {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+    }
+  }
 }
 
-details dl {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.375rem 1rem;
+.panel-close {
+  align-self: flex-end;
+}
+
+.project-details h4 {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  letter-spacing: -0.025em;
+}
+
+.project-details h4 span {
+  display: block;
+  margin-top: 0.25rem;
   font-size: 0.9375rem;
-}
-
-details dt {
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
-/* Short dash bullets for lists inside details and the CSV block */
-details ul,
+.project-details dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.375rem 1rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.project-details dt {
+  color: var(--muted);
+}
+
+/* Short dash bullets for lists in the details panel and the CSV block */
+.project-details ul,
 #experience section ul {
   display: grid;
   gap: 0.5rem;
   font-size: 0.9375rem;
 }
 
-details li,
+.project-details li,
 #experience section li {
   position: relative;
   padding-inline-start: 1rem;
 }
 
-details li::before,
+.project-details li::before,
 #experience section li::before {
   content: "";
   position: absolute;
@@ -1158,6 +1267,68 @@ body > footer > p:last-child {
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* ---------- 16b. Motion: a few moments, each with a reason ---------- */
+/* Everything here moves only transform/translate and opacity.
+   Visitors who ask their device for less motion get none of it (rule above + main.js). */
+
+/* 1. Page load: the first screen arrives as one short sequence.
+      The bio starts at 0.3 opacity (not 0) so its text is readable from the first frame. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes rise-in-soft {
+  from {
+    opacity: 0.3;
+    transform: translateY(12px);
+  }
+}
+
+.card-bio    { animation: rise-in-soft 700ms var(--ease) both; }
+.card-photo  { animation: rise-in 700ms var(--ease) 120ms both; }
+.card-social { animation: rise-in 700ms var(--ease) 220ms both; }
+
+/* 2. Scrolling to Selected work: each phone rises onto its stage, one after another.
+      "translate" is separate from "transform", so the hover lift still works on top. */
+.can-reveal .project .phone {
+  opacity: 0;
+  translate: 0 35%;
+  transition:
+    translate 900ms var(--ease),
+    opacity 600ms var(--ease),
+    transform 500ms var(--ease);
+}
+
+.can-reveal .project.is-visible .phone {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.can-reveal [aria-labelledby="p-doforma"] .phone { transition-delay: 120ms, 120ms, 0ms; }
+.can-reveal [aria-labelledby="p-jari"] .phone    { transition-delay: 240ms, 240ms, 0ms; }
+
+/* 3. Project details: the panel slides up / grows in (section 11) */
+
+/* 4. Theme switch: a short cross-fade of the whole page (started in main.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+}
+
+/* 5. English <-> Arabic: the browser cross-fades between the two pages.
+      Works on the published site (same website), in browsers that support it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
 

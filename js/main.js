@@ -3,6 +3,7 @@
 const toggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
 const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function currentTheme() {
   return root.dataset.theme || (darkQuery.matches ? 'dark' : 'light');
@@ -12,8 +13,7 @@ function showState() {
   toggle.setAttribute('aria-pressed', String(currentTheme() === 'dark'));
 }
 
-toggle.addEventListener('click', () => {
-  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+function applyTheme(next) {
   root.dataset.theme = next;
 
   try {
@@ -23,6 +23,18 @@ toggle.addEventListener('click', () => {
   }
 
   showState();
+}
+
+toggle.addEventListener('click', () => {
+  const next = currentTheme() === 'dark' ? 'light' : 'dark';
+
+  // Cross-fade between the two themes (View Transitions API).
+  // Older browsers, or visitors who asked for less motion, get the instant switch.
+  if (document.startViewTransition && !reduceMotion.matches) {
+    document.startViewTransition(() => applyTheme(next));
+  } else {
+    applyTheme(next);
+  }
 });
 
 darkQuery.addEventListener('change', showState);
@@ -53,3 +65,22 @@ menu.addEventListener('focusout', (event) => {
     closeMenu();
   }
 });
+
+
+// Phones rise onto their stage the first time each project scrolls into view.
+// The class "can-reveal" is added only here, so without JavaScript the phones simply stay visible.
+
+if ('IntersectionObserver' in window && !reduceMotion.matches) {
+  root.classList.add('can-reveal');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);   // once is enough
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.project').forEach((project) => observer.observe(project));
+}
