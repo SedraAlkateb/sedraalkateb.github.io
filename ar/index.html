@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>سيدرا الخطيب · مطوّرة Flutter</title>
+  <meta name="description" content="مطوّرة Flutter بخبرة تزيد على 4 سنوات في بناء تطبيقات إنتاجية باستخدام Clean Architecture وBLoC وRiverpod. متاحة للانتقال إلى الإمارات وللعمل عن بُعد.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:title" content="سيدرا الخطيب · مطوّرة Flutter">
+  <meta property="og:description" content="مطوّرة Flutter بخبرة تزيد على 4 سنوات في بناء تطبيقات إنتاجية. متاحة للانتقال إلى الإمارات وللعمل عن بُعد.">
+  <!-- After deployment (step 6): og:url, og:image and hreflang links with full URLs. -->
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Apply the saved theme before the page is drawn, so it never flashes in the wrong one.
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (error) {}
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <a href="#main">انتقل إلى المحتوى الرئيسي</a>
+
+  <header>
+    <a href="#main">سيدرا الخطيب</a>
+
+    <button type="button" class="menu-button" popovertarget="site-menu">
+      <span class="visually-hidden">القائمة</span>
+    </button>
+
+    <div id="site-menu" popover>
+      <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide">
+        <span class="visually-hidden">إغلاق القائمة</span>
+      </button>
+      <nav aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="#work">أعمالي</a></li>
+          <li><a href="#experience">الخبرة</a></li>
+          <li><a href="#contact">تواصل</a></li>
+          <li><a href="../index.html" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" aria-pressed="false" title="الوضع الداكن">
+        <span class="toggle-label">الوضع الداكن</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Intro bento: bio, photo, social -->
+    <section id="intro" aria-labelledby="intro-title">
+
+      <div class="card card-bio">
+        <hgroup>
+          <h1 id="intro-title">سيدرا الخطيب</h1>
+          <p>مطوّرة Flutter · دمشق، سوريا</p>
+        </hgroup>
+        <p>
+          مطوّرة Flutter بخبرة تزيد على 4 سنوات في بناء تطبيقات إنتاجية باستخدام
+          Clean Architecture وBLoC وRiverpod. قُدتُ تطوير تطبيق ميداني يعمل دون اتصال
+          (offline-first) لأكثر من 200 مندوب طبي، وبنيتُ منصة استبيانات مدعومة بـ Gemini
+          وتطبيقات قائمة على الخرائط، وأقود التحقق من الأنظمة المحوسبة (CSV) وفق
+          EU GMP Annex 11 وGAMP 5 للأنظمة الداخلية في شركة أدوية.
+        </p>
+        <p>متاحة للانتقال إلى الإمارات · العمل عن بُعد</p>
+        <p>
+          <a href="../assets/Sedra-Alkhateeb-CV.pdf" download hreflang="en">تحميل السيرة الذاتية</a>
+          <a href="mailto:sssedraalllkateb@gmail.com">راسلني</a>
+        </p>
+      </div>
+
+      <div class="card card-photo">
+        <picture>
+          <source srcset="../assets/images/sedra-alkhateeb-600.webp" type="image/webp">
+          <img src="../assets/images/sedra-alkhateeb-600.jpg"
+               alt="صورة سيدرا الخطيب"
+               width="600" height="800">
+        </picture>
+      </div>
+
+      <div class="card card-social">
+        <ul aria-label="حساباتي">
+          <li><a href="https://github.com/SedraAlkateb/" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/sedra-alkhateeb-76795722a" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:sssedraalllkateb@gmail.com">البريد الإلكتروني</a></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- Highlights. dir="ltr" on the numbers keeps "200+" written the same way as in English. -->
+    <section id="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">أبرز الأرقام</h2>
+      <dl>
+        <div>
+          <dt>سنوات خبرة في بناء تطبيقات Flutter إنتاجية</dt>
+          <dd><span dir="ltr">4+</span></dd>
+        </div>
+        <div>
+          <dt>مندوب طبي يستخدم Domina App</dt>
+          <dd><span dir="ltr">200+</span></dd>
+        </div>
+        <div>
+          <dt>مديراً يستخدمون Domina App</dt>
+          <dd><span dir="ltr">40+</span></dd>
+        </div>
+        <div>
+          <dt>مؤتمرات طبية استخدمت DoForma</dt>
+          <dd><span dir="ltr">5+</span></dd>
+        </div>
+        <div>
+          <dt>تطبيقات تم التحقق منها وفق EU GMP Annex 11</dt>
+          <dd><span dir="ltr">5</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Work -->
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">أعمال مختارة</h2>
+
+      <article class="card project project-featured" aria-labelledby="p-domina">
+        <!-- Drawn phone, not a screenshot: a visits list with one visit waiting to sync (red) -->
+        <div class="project-visual" aria-hidden="true">
+          <svg class="phone" viewBox="0 0 220 440" focusable="false">
+            <rect class="ph-body" x="4" y="4" width="212" height="432" rx="38"/>
+            <rect class="ph-screen" x="14" y="14" width="192" height="412" rx="30"/>
+            <rect class="ph-ink" x="88" y="24" width="44" height="12" rx="6"/>
+            <rect class="ph-ink" x="30" y="56" width="72" height="10" rx="5"/>
+            <circle class="ph-accent" cx="186" cy="61" r="6"/>
+            <rect class="ph-soft" x="30" y="80" width="160" height="24" rx="12"/>
+            <rect class="ph-screen ph-line" x="33" y="83" width="78" height="18" rx="9"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="136" r="12"/>
+              <rect class="ph-ink" x="64" y="126" width="92" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="140" width="58" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="136" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="162" x2="190" y2="162"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="188" r="12"/>
+              <rect class="ph-ink" x="64" y="178" width="78" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="192" width="70" height="7" rx="3.5"/>
+              <circle class="ph-accent" cx="182" cy="188" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="214" x2="190" y2="214"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="240" r="12"/>
+              <rect class="ph-ink" x="64" y="230" width="100" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="244" width="50" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="240" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="266" x2="190" y2="266"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="292" r="12"/>
+              <rect class="ph-ink" x="64" y="282" width="84" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="296" width="64" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="292" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="318" x2="190" y2="318"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="344" r="12"/>
+              <rect class="ph-ink" x="64" y="334" width="70" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="348" width="56" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="344" r="5"/>
+            </g>
+            <rect class="ph-soft" x="14" y="384" width="192" height="1"/>
+            <circle class="ph-ink" cx="52" cy="404" r="5"/>
+            <circle class="ph-soft" cx="88" cy="404" r="5"/>
+            <circle class="ph-soft" cx="132" cy="404" r="5"/>
+            <circle class="ph-soft" cx="168" cy="404" r="5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 id="p-domina">Domina App <span>منصة الفريق الطبي الميداني</span></h3>
+          <p>داخل الشركة · offline-first · iOS · Android</p>
+          <p>
+            تطبيق يعمل دون اتصال لأكثر من 200 مندوب طبي و40 مديراً في مدن مختلفة:
+            الزيارات والعينات والوصفات الطبية.
+          </p>
+          <details>
+            <summary>تفاصيل المشروع</summary>
+            <dl>
+              <dt>الدور</dt>
+              <dd>المطوّرة الرئيسية وقائدة المشروع ضمن فريق صغير</dd>
+              <dt>التقنيات</dt>
+              <dd><span dir="ltr">Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Freezed · Firebase · Codemagic</span></dd>
+            </dl>
+            <ul>
+              <li>Clean Architecture مع BLoC وحوالي 100 حالة استخدام (use case).</li>
+              <li>قاعدة بيانات SQLCipher مشفّرة تتزامن مع REST API، وسجلات Crashlytics تتتبّع عمليات المزامنة الفاشلة.</li>
+              <li>نُشر على App Store كتطبيق داخلي (ونسخة Android توزَّع داخل الشركة)، بأربعة أدوار، بالعربية والإنكليزية.</li>
+            </ul>
+          </details>
+          <p>
+            <a href="https://github.com/SedraAlkateb/domina-app-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card project" aria-labelledby="p-doforma">
+        <!-- Drawn phone: a survey form; the submit button is the red element -->
+        <div class="project-visual" aria-hidden="true">
+          <svg class="phone" viewBox="0 0 220 440" focusable="false">
+            <rect class="ph-body" x="4" y="4" width="212" height="432" rx="38"/>
+            <rect class="ph-screen" x="14" y="14" width="192" height="412" rx="30"/>
+            <rect class="ph-ink" x="88" y="24" width="44" height="12" rx="6"/>
+            <rect class="ph-ink" x="30" y="56" width="110" height="10" rx="5"/>
+            <rect class="ph-soft" x="30" y="74" width="70" height="7" rx="3.5"/>
+            <rect class="ph-soft" x="30" y="94" width="160" height="4" rx="2"/>
+            <rect class="ph-ink" x="30" y="94" width="96" height="4" rx="2"/>
+            <rect class="ph-soft" x="30" y="118" width="50" height="6" rx="3"/>
+            <rect class="ph-field" x="30" y="130" width="160" height="30" rx="8"/>
+            <rect class="ph-soft" x="30" y="176" width="64" height="6" rx="3"/>
+            <rect class="ph-field" x="30" y="188" width="160" height="30" rx="8"/>
+            <rect class="ph-soft" x="30" y="236" width="56" height="6" rx="3"/>
+            <circle class="ph-field" cx="38" cy="258" r="6"/>
+            <circle class="ph-field" cx="38" cy="280" r="6"/>
+            <circle class="ph-ink" cx="38" cy="280" r="3"/>
+            <circle class="ph-field" cx="38" cy="302" r="6"/>
+            <rect class="ph-soft" x="52" y="255" width="84" height="7" rx="3.5"/>
+            <rect class="ph-soft" x="52" y="277" width="70" height="7" rx="3.5"/>
+            <rect class="ph-soft" x="52" y="299" width="92" height="7" rx="3.5"/>
+            <rect class="ph-accent" x="30" y="346" width="160" height="34" rx="10"/>
+            <rect class="ph-screen" x="86" y="360" width="48" height="7" rx="3.5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 id="p-doforma">DoForma <span>منصة المؤتمرات والاستبيانات الديناميكية</span></h3>
+          <p>مشروع فردي · Android · Web</p>
+          <p>
+            بنيتُها وحدي، واستُخدمت في أكثر من 5 مؤتمرات طبية بأكثر من 10 استبيانات:
+            استبيانات بلا كود، وتسجيل الحضور، والتحليلات.
+          </p>
+          <details>
+            <summary>تفاصيل المشروع</summary>
+            <dl>
+              <dt>الدور</dt>
+              <dd>مطوّرة وحيدة</dd>
+              <dt>التقنيات</dt>
+              <dd><span dir="ltr">Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Gemini API · fl_chart</span></dd>
+            </dl>
+            <ul>
+              <li>محرك نماذج ديناميكي بأكثر من 15 نوعاً من الأسئلة، مع تصميم ووقت محدد لكل استبيان.</li>
+              <li>ملخصات بالذكاء الاصطناعي عبر Gemini، ولوحات إحصائيات، وتصدير إلى Excel، ويعمل دون اتصال مع SQLite مشفّرة.</li>
+            </ul>
+          </details>
+          <p>
+            <a href="https://github.com/SedraAlkateb/doforma-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card project" aria-labelledby="p-jari">
+        <!-- Drawn phone: a map with one pin (red) and a bottom sheet -->
+        <div class="project-visual" aria-hidden="true">
+          <svg class="phone" viewBox="0 0 220 440" focusable="false">
+            <defs>
+              <clipPath id="jari-screen">
+                <rect x="14" y="14" width="192" height="412" rx="30"/>
+              </clipPath>
+            </defs>
+            <rect class="ph-body" x="4" y="4" width="212" height="432" rx="38"/>
+            <g clip-path="url(#jari-screen)">
+              <rect class="ph-map" x="14" y="14" width="192" height="412"/>
+              <rect class="ph-block" x="28" y="60" width="44" height="40" rx="4"/>
+              <rect class="ph-block" x="138" y="52" width="56" height="34" rx="4"/>
+              <rect class="ph-block" x="34" y="168" width="38" height="52" rx="4"/>
+              <rect class="ph-block" x="148" y="150" width="42" height="44" rx="4"/>
+              <rect class="ph-block" x="86" y="236" width="48" height="36" rx="4"/>
+              <line class="ph-road" x1="0" y1="140" x2="220" y2="118"/>
+              <line class="ph-road" x1="98" y1="0" x2="118" y2="440"/>
+              <line class="ph-road" x1="0" y1="252" x2="220" y2="226"/>
+              <circle class="ph-halo" cx="108" cy="186" r="24"/>
+              <path class="ph-accent" d="M108 168a12 12 0 0 1 12 12c0 9-12 20-12 20s-12-11-12-20a12 12 0 0 1 12-12z"/>
+              <circle class="ph-screen" cx="108" cy="180" r="4"/>
+              <rect class="ph-screen" x="14" y="300" width="192" height="140" rx="24"/>
+              <rect class="ph-soft" x="94" y="310" width="32" height="4" rx="2"/>
+              <rect class="ph-ink" x="30" y="328" width="100" height="9" rx="4.5"/>
+              <rect class="ph-soft" x="30" y="345" width="140" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="42" cy="378" r="10"/>
+              <rect class="ph-ink" x="60" y="372" width="76" height="7" rx="3.5"/>
+              <rect class="ph-soft" x="60" y="384" width="50" height="6" rx="3"/>
+            </g>
+            <rect class="ph-ink" x="88" y="24" width="44" height="12" rx="6"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 id="p-jari">JARI <span>تطبيق اجتماعي للحيّ</span></h3>
+          <p>عمل حر · قيد التطوير · النشر على Google Play جارٍ</p>
+          <p>تطبيق اجتماعي قائم على الموقع: خريطة ثلاثية الأبعاد، وفعاليات، ومحادثة، ووضع الضيف.</p>
+          <details>
+            <summary>تفاصيل المشروع</summary>
+            <dl>
+              <dt>الدور</dt>
+              <dd>مطوّرة Flutter (عمل حر)</dd>
+              <dt>التقنيات</dt>
+              <dd><span dir="ltr">Flutter · Riverpod · go_router · Dio · Freezed · Mapbox</span></dd>
+            </dl>
+            <ul>
+              <li>Clean Architecture مقسّمة حسب الميزات مع Riverpod 3، وحماية المسارات عبر go_router للمستخدم والضيف، و3 نسخ بناء (build flavors).</li>
+              <li>معترضات Dio (interceptors) للمصادقة واللغة والاتصال، مع تحديث الرمز (token) مرة واحدة فقط وإعادة إرسال الطلبات.</li>
+              <li>خريطة Mapbox ثلاثية الأبعاد بنماذج مبانٍ GLB، وتقليل استدعاءات API المدفوعة بنقل البحث إلى الخادم.</li>
+            </ul>
+          </details>
+          <p>
+            <a href="https://drive.google.com/file/d/1vck6bPZVyMIqzGgqBPM9kt9x-rOHMeJn/view?usp=sharing" target="_blank" rel="noopener">فيديو العرض</a>
+            ·
+            <a href="https://github.com/SedraAlkateb/jari-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
+          </p>
+        </div>
+      </article>
+
+      <section class="card more-projects" aria-labelledby="more-title">
+        <h3 id="more-title">مشاريع أخرى</h3>
+        <ul>
+          <li>
+            <h4>Blue Ocean <span>تطبيق حجز خدمات السفر</span></h4>
+            <p><span dir="ltr">MR-APPS · <time datetime="2024">2024</time> · Android · iOS</span></p>
+            <p>رحلات طيران، وفنادق، وتوصيل بالسيارات، وتأشيرات، وتأمين سفر في تطبيق واحد، مع العروض وتتبع الطلبات.</p>
+            <p><a href="https://drive.google.com/file/d/1uCdJlgzPIibGojMsLHvvA5ZSiUjHsHy6/view?usp=sharing" target="_blank" rel="noopener">فيديو العرض</a></p>
+          </li>
+          <li>
+            <h4>Odella <span>تطبيق النقل الجامعي</span></h4>
+            <p>عمل حر · <time datetime="2023">2023</time> · Android</p>
+            <p>اشتراكات، وحجز المقاعد، وتتبع الحافلة مباشرة، وصعود بـ QR، لعميل نقل حقيقي.</p>
+            <p>
+              <a href="https://drive.google.com/file/d/17xRNtsxcCJNGAF8BTvLN4vJj9mwlq3ox/view?usp=sharing" target="_blank" rel="noopener">فيديو العرض</a>
+              ·
+              <a href="https://github.com/SedraAlkateb/odella-case-study" target="_blank" rel="noopener">دراسة الحالة</a>
+            </p>
+          </li>
+          <li>
+            <h4>Salon Beauty <span>حجز وإدارة صالونات التجميل</span></h4>
+            <p>عمل حر · <time datetime="2024">2024</time> · Android</p>
+            <p>ثلاثة أدوار (مدير عام، مدير صالون، زبون): الموظفون والخدمات والمخزون، والحجوزات والطلبات.</p>
+          </li>
+          <li>
+            <h4>Salaty <span>تطبيق متجر إلكتروني</span></h4>
+            <p>عمل حر</p>
+            <p>علامات تجارية، وأقسام، وعروض محددة بوقت، ومفضلة، وسلة تعمل دون اتصال (SQLite)، وطلبات، واختيار الموقع على الخريطة.</p>
+          </li>
+          <li>
+            <h4>HR Domina App <span>طلبات توظيف رقمية</span></h4>
+            <p>داخل الشركة · Android</p>
+            <p>طلب توظيف رقمي متعدد الخطوات، يراجعه المدراء ويضيفون آراءهم.</p>
+          </li>
+          <li>
+            <h4>QC Checklists <span>مراقبة جودة الإنتاج</span></h4>
+            <p>داخل الشركة · Android</p>
+            <p>قوائم فحص للجودة أثناء الإنتاج تعمل دون اتصال مع مزامنة، وسجل تدقيق (audit trail) يطلب سبباً لأي تعديل لاحق ويسجّله.</p>
+          </li>
+          <li>
+            <h4>University Management System <span>إدارة الكليات والمحاضرات</span></h4>
+            <p>عمل حر · <time datetime="2023">2023</time> · Android</p>
+            <p>يدير المسؤولون الكليات والتخصصات والمواد والحسابات، ويرفع المدرّسون محاضرات مشفّرة بـ AES على أجزاء.</p>
+          </li>
+          <li>
+            <h4>Care For Sure (C4S) <span>البحث عن صيدلية</span></h4>
+            <p>عمل حر · <time datetime="2022">2022</time></p>
+            <p>يجد أقرب صيدلية يتوفر فيها الدواء عبر طلبات للصيدليات القريبة.</p>
+          </li>
+        </ul>
+      </section>
+
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">الخبرة</h2>
+      <ol>
+        <li>
+          <h3>مهندسة برمجيات (Flutter) · التحقق من الأنظمة (CSV)</h3>
+          <p>
+            شركة أدوية، قسم تقنية المعلومات ·
+            <time datetime="2024-08">أغسطس 2024</time> – حتى الآن
+          </p>
+          <p>أبني تطبيقات داخلية من البداية إلى النهاية: المتطلبات، والتصميم، والتطوير، والاختبار، والإطلاق، والتحقق.</p>
+          <section aria-labelledby="csv-title">
+            <h4 id="csv-title">التحقق من الأنظمة المحوسبة · EU GMP Annex 11 · GAMP 5</h4>
+            <p><time datetime="2025">2025</time> – حتى الآن</p>
+            <ul>
+              <li>التحقق من 5 تطبيقات حتى الآن، بدءاً بنظام إنتاج عالي الخطورة مطوَّر خصيصاً (GAMP Cat. 5).</li>
+              <li>كتابة جميع وثائق CSV بلغتين (الإنكليزية والعربية): الإجراءات (SOPs)، والخطط، وURS، وتقييم المخاطر، وIQ/OQ/PQ، والتقارير.</li>
+              <li>ربط كل بند في URS بخطوة OQ ودليلها، وراجعها مدير الجودة ومدقق ISO.</li>
+            </ul>
+          </section>
+        </li>
+        <li>
+          <h3>مطوّرة Flutter للواجهات الأمامية</h3>
+          <p>
+            MR-APPS Company ·
+            <time datetime="2024-02">فبراير 2024</time> – <time datetime="2024-07">يوليو 2024</time>
+          </p>
+          <p>تولّيتُ دورة التطوير كاملة: بنيتُ واجهات Flutter وحوّلتُ متطلبات العمل إلى ميزات.</p>
+        </li>
+        <li>
+          <h3>محاضِرة</h3>
+          <p>الجامعة السورية الخاصة (SPU)، الهندسة المعلوماتية · <time datetime="2023">2023</time></p>
+          <p>درّستُ <span dir="ltr">C++</span> والبرمجة كائنية التوجه بـ Java، وأشرفتُ على الجلسات العملية، ووجّهتُ مشاريع الطلاب بـ Java.</p>
+        </li>
+        <li>
+          <h3>مطوّرة Flutter بعمل حر (عن بُعد)</h3>
+          <p>عملاء مختلفون · <time datetime="2022">2022</time> – حتى الآن</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Tech stack. Lists that are fully in English are wrapped in dir="ltr" (so "C++" is not drawn as "++C"). -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">التقنيات والأدوات</h2>
+      <dl>
+        <div>
+          <dt>اللغات والمنصات</dt>
+          <dd><span dir="ltr">Dart · Java · C++ · Android · iOS · Web</span></dd>
+        </div>
+        <div>
+          <dt>البنية المعمارية</dt>
+          <dd><span dir="ltr">Clean Architecture (feature-first) · MVVM · Offline-first · DI · OOP</span></dd>
+        </div>
+        <div>
+          <dt>إدارة الحالة</dt>
+          <dd><span dir="ltr">BLoC · Riverpod · Provider</span></dd>
+        </div>
+        <div>
+          <dt>البيانات والواجهات البرمجية</dt>
+          <dd><span dir="ltr">REST · Dio/Retrofit · SQLite/SQLCipher · Secure Storage · MySQL · Firebase · Google Maps · Mapbox · Pusher · Gemini API</span></dd>
+        </div>
+        <div>
+          <dt>التسليم والجودة</dt>
+          <dd><span dir="ltr">Git · GitHub · GitLab · Codemagic · CI/CD (GitHub Actions) · Unit tests · Architecture tests</span></dd>
+          <dd>CI/CD والاختبارات مستخدمة في مشاريع خاصة.</dd>
+        </div>
+        <div>
+          <dt>البرمجيات الخاضعة للتنظيم</dt>
+          <dd><span dir="ltr">EU GMP Annex 11 · GAMP 5 · CSV (URS, risk, IQ/OQ/PQ) · ISO 9001</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Education & languages -->
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">التعليم واللغات</h2>
+      <dl>
+        <div>
+          <dt>التعليم</dt>
+          <dd>بكالوريوس في هندسة البرمجيات · جامعة دمشق · <span dir="ltr"><time datetime="2018">2018</time>–<time datetime="2023">2023</time></span></dd>
+        </div>
+        <div>
+          <dt>اللغات</dt>
+          <dd>العربية (اللغة الأم) · الإنكليزية (B2، فوق المتوسط)</dd>
+        </div>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <h2>تواصل</h2>
+    <address>
+      <ul>
+        <li><a href="mailto:sssedraalllkateb@gmail.com">sssedraalllkateb@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sedra-alkhateeb-76795722a" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SedraAlkateb/" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </address>
+    <p><a href="../assets/Sedra-Alkhateeb-CV.pdf" download hreflang="en">تحميل السيرة الذاتية</a></p>
+    <p><small>© <time datetime="2026">2026</time> سيدرا الخطيب</small></p>
+  </footer>
+
+</body>
+</html>

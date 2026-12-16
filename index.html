@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Sedra Alkhateeb · Flutter Developer</title>
+  <meta name="description" content="Flutter Developer with 4+ years building production apps with Clean Architecture, BLoC and Riverpod. Open to relocation to the UAE and remote work.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sedra Alkhateeb · Flutter Developer">
+  <meta property="og:description" content="Flutter Developer with 4+ years building production apps. Open to relocation to the UAE and remote work.">
+  <!-- After deployment (step 6): -->
+  <!-- <meta property="og:url" content="https://YOUR-SITE/"> -->
+  <!-- <meta property="og:image" content="https://YOUR-SITE/assets/images/og-image.jpg"> -->
+  <!-- hreflang links (en / ar) need full URLs: add them after deployment (step 6). -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Apply the saved theme before the page is drawn, so it never flashes in the wrong one.
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (error) {}
+  </script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <a href="#main">Sedra Alkhateeb</a>
+
+    <!-- Phones: opens the drawer below. popovertarget needs no JavaScript. -->
+    <button type="button" class="menu-button" popovertarget="site-menu">
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <!-- Phones: a drawer that slides in. From 720px: a normal row in the header. -->
+    <div id="site-menu" popover>
+      <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide">
+        <span class="visually-hidden">Close menu</span>
+      </button>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="ar/index.html" hreflang="ar" lang="ar">العربية</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" aria-pressed="false" title="Dark mode">
+        <span class="toggle-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Intro bento: bio, photo, social -->
+    <section id="intro" aria-labelledby="intro-title">
+
+      <div class="card card-bio">
+        <hgroup>
+          <h1 id="intro-title">Sedra Alkhateeb</h1>
+          <p>Flutter Developer · Damascus, Syria</p>
+        </hgroup>
+        <p>
+          Flutter Developer with 4+ years building production apps with Clean
+          Architecture, BLoC and Riverpod. Led an offline-first field-force app
+          for 200+ medical reps, built a Gemini-powered survey platform and
+          map-based apps, and lead CSV (EU GMP Annex 11, GAMP 5) for in-house
+          pharma systems.
+        </p>
+        <p>Open to relocation to the UAE · Remote work</p>
+        <p>
+          <a href="assets/Sedra-Alkhateeb-CV.pdf" download>Download CV</a>
+          <a href="mailto:sssedraalllkateb@gmail.com">Email me</a>
+        </p>
+      </div>
+
+      <div class="card card-photo">
+        <picture>
+          <source srcset="assets/images/sedra-alkhateeb-600.webp" type="image/webp">
+          <img src="assets/images/sedra-alkhateeb-600.jpg"
+               alt="Portrait of Sedra Alkhateeb"
+               width="600" height="800">
+        </picture>
+      </div>
+
+      <div class="card card-social">
+        <ul aria-label="Profiles">
+          <li><a href="https://github.com/SedraAlkateb/" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/sedra-alkhateeb-76795722a" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:sssedraalllkateb@gmail.com">Email</a></li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- Highlights -->
+    <section id="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title">Highlights</h2>
+      <dl>
+        <div>
+          <dt>Years building production Flutter apps</dt>
+          <dd>4+</dd>
+        </div>
+        <div>
+          <dt>Medical reps using Domina App</dt>
+          <dd>200+</dd>
+        </div>
+        <div>
+          <dt>Managers using Domina App</dt>
+          <dd>40+</dd>
+        </div>
+        <div>
+          <dt>Medical conferences run on DoForma</dt>
+          <dd>5+</dd>
+        </div>
+        <div>
+          <dt>Apps validated under EU GMP Annex 11</dt>
+          <dd>5</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Work -->
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title">Selected work</h2>
+
+      <article class="card project project-featured" aria-labelledby="p-domina">
+        <!-- Drawn phone, not a screenshot: a visits list with one visit waiting to sync (red) -->
+        <div class="project-visual" aria-hidden="true">
+          <svg class="phone" viewBox="0 0 220 440" focusable="false">
+            <rect class="ph-body" x="4" y="4" width="212" height="432" rx="38"/>
+            <rect class="ph-screen" x="14" y="14" width="192" height="412" rx="30"/>
+            <rect class="ph-ink" x="88" y="24" width="44" height="12" rx="6"/>
+            <rect class="ph-ink" x="30" y="56" width="72" height="10" rx="5"/>
+            <circle class="ph-accent" cx="186" cy="61" r="6"/>
+            <rect class="ph-soft" x="30" y="80" width="160" height="24" rx="12"/>
+            <rect class="ph-screen ph-line" x="33" y="83" width="78" height="18" rx="9"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="136" r="12"/>
+              <rect class="ph-ink" x="64" y="126" width="92" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="140" width="58" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="136" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="162" x2="190" y2="162"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="188" r="12"/>
+              <rect class="ph-ink" x="64" y="178" width="78" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="192" width="70" height="7" rx="3.5"/>
+              <circle class="ph-accent" cx="182" cy="188" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="214" x2="190" y2="214"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="240" r="12"/>
+              <rect class="ph-ink" x="64" y="230" width="100" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="244" width="50" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="240" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="266" x2="190" y2="266"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="292" r="12"/>
+              <rect class="ph-ink" x="64" y="282" width="84" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="296" width="64" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="292" r="5"/>
+            </g>
+            <line class="ph-line" x1="30" y1="318" x2="190" y2="318"/>
+            <g class="ph-row">
+              <circle class="ph-soft" cx="44" cy="344" r="12"/>
+              <rect class="ph-ink" x="64" y="334" width="70" height="8" rx="4"/>
+              <rect class="ph-soft" x="64" y="348" width="56" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="182" cy="344" r="5"/>
+            </g>
+            <rect class="ph-soft" x="14" y="384" width="192" height="1"/>
+            <circle class="ph-ink" cx="52" cy="404" r="5"/>
+            <circle class="ph-soft" cx="88" cy="404" r="5"/>
+            <circle class="ph-soft" cx="132" cy="404" r="5"/>
+            <circle class="ph-soft" cx="168" cy="404" r="5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 id="p-domina">Domina App <span>Medical field-force platform</span></h3>
+          <p>In-house · Offline-first · iOS · Android</p>
+          <p>
+            Offline-first app for 200+ medical reps and 40+ managers across
+            cities: visits, samples, prescriptions.
+          </p>
+          <details>
+            <summary>Project details</summary>
+            <dl>
+              <dt>Role</dt>
+              <dd>Main developer and project lead in a small team</dd>
+              <dt>Tech</dt>
+              <dd>Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Freezed · Firebase · Codemagic</dd>
+            </dl>
+            <ul>
+              <li>Clean Architecture + BLoC with ~100 use cases.</li>
+              <li>Encrypted SQLCipher DB synced with the REST API; Crashlytics logs trace failed sync uploads.</li>
+              <li>Released on the App Store as an internal app (Android distributed in-house); 4 roles, Arabic/English.</li>
+            </ul>
+          </details>
+          <p>
+            <a href="https://github.com/SedraAlkateb/domina-app-case-study" target="_blank" rel="noopener">Case study</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card project" aria-labelledby="p-doforma">
+        <!-- Drawn phone: a survey form; the submit button is the red element -->
+        <div class="project-visual" aria-hidden="true">
+          <svg class="phone" viewBox="0 0 220 440" focusable="false">
+            <rect class="ph-body" x="4" y="4" width="212" height="432" rx="38"/>
+            <rect class="ph-screen" x="14" y="14" width="192" height="412" rx="30"/>
+            <rect class="ph-ink" x="88" y="24" width="44" height="12" rx="6"/>
+            <rect class="ph-ink" x="30" y="56" width="110" height="10" rx="5"/>
+            <rect class="ph-soft" x="30" y="74" width="70" height="7" rx="3.5"/>
+            <rect class="ph-soft" x="30" y="94" width="160" height="4" rx="2"/>
+            <rect class="ph-ink" x="30" y="94" width="96" height="4" rx="2"/>
+            <rect class="ph-soft" x="30" y="118" width="50" height="6" rx="3"/>
+            <rect class="ph-field" x="30" y="130" width="160" height="30" rx="8"/>
+            <rect class="ph-soft" x="30" y="176" width="64" height="6" rx="3"/>
+            <rect class="ph-field" x="30" y="188" width="160" height="30" rx="8"/>
+            <rect class="ph-soft" x="30" y="236" width="56" height="6" rx="3"/>
+            <circle class="ph-field" cx="38" cy="258" r="6"/>
+            <circle class="ph-field" cx="38" cy="280" r="6"/>
+            <circle class="ph-ink" cx="38" cy="280" r="3"/>
+            <circle class="ph-field" cx="38" cy="302" r="6"/>
+            <rect class="ph-soft" x="52" y="255" width="84" height="7" rx="3.5"/>
+            <rect class="ph-soft" x="52" y="277" width="70" height="7" rx="3.5"/>
+            <rect class="ph-soft" x="52" y="299" width="92" height="7" rx="3.5"/>
+            <rect class="ph-accent" x="30" y="346" width="160" height="34" rx="10"/>
+            <rect class="ph-screen" x="86" y="360" width="48" height="7" rx="3.5"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 id="p-doforma">DoForma <span>Conference &amp; dynamic survey platform</span></h3>
+          <p>Solo project · Android · Web</p>
+          <p>
+            Built solo; used at 5+ medical conferences with 10+ surveys:
+            no-code surveys, attendance, analytics.
+          </p>
+          <details>
+            <summary>Project details</summary>
+            <dl>
+              <dt>Role</dt>
+              <dd>Solo developer</dd>
+              <dt>Tech</dt>
+              <dd>Flutter · BLoC · get_it · Dio/Retrofit · SQLCipher · Gemini API · fl_chart</dd>
+            </dl>
+            <ul>
+              <li>Dynamic form engine with 15+ question types, per-survey themes and time limits.</li>
+              <li>Gemini AI summaries, statistics dashboards and Excel export; works offline with encrypted SQLite.</li>
+            </ul>
+          </details>
+          <p>
+            <a href="https://github.com/SedraAlkateb/doforma-case-study" target="_blank" rel="noopener">Case study</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="card project" aria-labelledby="p-jari">
+        <!-- Drawn phone: a map with one pin (red) and a bottom sheet -->
+        <div class="project-visual" aria-hidden="true">
+          <svg class="phone" viewBox="0 0 220 440" focusable="false">
+            <defs>
+              <clipPath id="jari-screen">
+                <rect x="14" y="14" width="192" height="412" rx="30"/>
+              </clipPath>
+            </defs>
+            <rect class="ph-body" x="4" y="4" width="212" height="432" rx="38"/>
+            <g clip-path="url(#jari-screen)">
+              <rect class="ph-map" x="14" y="14" width="192" height="412"/>
+              <rect class="ph-block" x="28" y="60" width="44" height="40" rx="4"/>
+              <rect class="ph-block" x="138" y="52" width="56" height="34" rx="4"/>
+              <rect class="ph-block" x="34" y="168" width="38" height="52" rx="4"/>
+              <rect class="ph-block" x="148" y="150" width="42" height="44" rx="4"/>
+              <rect class="ph-block" x="86" y="236" width="48" height="36" rx="4"/>
+              <line class="ph-road" x1="0" y1="140" x2="220" y2="118"/>
+              <line class="ph-road" x1="98" y1="0" x2="118" y2="440"/>
+              <line class="ph-road" x1="0" y1="252" x2="220" y2="226"/>
+              <circle class="ph-halo" cx="108" cy="186" r="24"/>
+              <path class="ph-accent" d="M108 168a12 12 0 0 1 12 12c0 9-12 20-12 20s-12-11-12-20a12 12 0 0 1 12-12z"/>
+              <circle class="ph-screen" cx="108" cy="180" r="4"/>
+              <rect class="ph-screen" x="14" y="300" width="192" height="140" rx="24"/>
+              <rect class="ph-soft" x="94" y="310" width="32" height="4" rx="2"/>
+              <rect class="ph-ink" x="30" y="328" width="100" height="9" rx="4.5"/>
+              <rect class="ph-soft" x="30" y="345" width="140" height="7" rx="3.5"/>
+              <circle class="ph-soft" cx="42" cy="378" r="10"/>
+              <rect class="ph-ink" x="60" y="372" width="76" height="7" rx="3.5"/>
+              <rect class="ph-soft" x="60" y="384" width="50" height="6" rx="3"/>
+            </g>
+            <rect class="ph-ink" x="88" y="24" width="44" height="12" rx="6"/>
+          </svg>
+        </div>
+        <div class="project-body">
+          <h3 id="p-jari">JARI <span>Neighborhood social app</span></h3>
+          <p>Freelance · Ongoing · Google Play release in progress</p>
+          <p>Location-based social app: 3D map, events, chat, guest mode.</p>
+          <details>
+            <summary>Project details</summary>
+            <dl>
+              <dt>Role</dt>
+              <dd>Flutter developer (freelance)</dd>
+              <dt>Tech</dt>
+              <dd>Flutter · Riverpod · go_router · Dio · Freezed · Mapbox</dd>
+            </dl>
+            <ul>
+              <li>Feature-first Clean Architecture with Riverpod 3, go_router auth/guest guards and 3 build flavors.</li>
+              <li>Dio interceptors (auth, language, connectivity) with single-flight token refresh and request replay.</li>
+              <li>Mapbox 3D map with GLB building models; cut paid API calls by moving search to the backend.</li>
+            </ul>
+          </details>
+          <p>
+            <a href="https://drive.google.com/file/d/1vck6bPZVyMIqzGgqBPM9kt9x-rOHMeJn/view?usp=sharing" target="_blank" rel="noopener">Demo video</a>
+            ·
+            <a href="https://github.com/SedraAlkateb/jari-case-study" target="_blank" rel="noopener">Case study</a>
+          </p>
+        </div>
+      </article>
+
+      <section class="card more-projects" aria-labelledby="more-title">
+        <h3 id="more-title">More projects</h3>
+        <ul>
+          <li>
+            <h4>Blue Ocean <span>Travel services booking app</span></h4>
+            <p>MR-APPS · <time datetime="2024">2024</time> · Android · iOS</p>
+            <p>Flights, hotels, car transfers, visas and travel insurance in one app, with offers and order tracking.</p>
+            <p><a href="https://drive.google.com/file/d/1uCdJlgzPIibGojMsLHvvA5ZSiUjHsHy6/view?usp=sharing" target="_blank" rel="noopener">Demo video</a></p>
+          </li>
+          <li>
+            <h4>Odella <span>University transport app</span></h4>
+            <p>Freelance · <time datetime="2023">2023</time> · Android</p>
+            <p>Subscriptions, seat booking, live bus tracking and QR boarding for a real transport client.</p>
+            <p>
+              <a href="https://drive.google.com/file/d/17xRNtsxcCJNGAF8BTvLN4vJj9mwlq3ox/view?usp=sharing" target="_blank" rel="noopener">Demo video</a>
+              ·
+              <a href="https://github.com/SedraAlkateb/odella-case-study" target="_blank" rel="noopener">Case study</a>
+            </p>
+          </li>
+          <li>
+            <h4>Salon Beauty <span>Salon booking &amp; management</span></h4>
+            <p>Freelance · <time datetime="2024">2024</time> · Android</p>
+            <p>Three roles (super admin, salon admin, customer): staff, services and stock; bookings and orders.</p>
+          </li>
+          <li>
+            <h4>Salaty <span>Online store app</span></h4>
+            <p>Freelance</p>
+            <p>Brands, categories, timed offers, favorites, offline cart (SQLite), orders and map location picker.</p>
+          </li>
+          <li>
+            <h4>HR Domina App <span>Digital job applications</span></h4>
+            <p>In-house · Android</p>
+            <p>Multi-step digital job application; managers review and add opinions.</p>
+          </li>
+          <li>
+            <h4>QC Checklists <span>Production quality control</span></h4>
+            <p>In-house · Android</p>
+            <p>Offline in-process QC checklists with sync; audit trail where later edits need a reason and are logged.</p>
+          </li>
+          <li>
+            <h4>University Management System <span>Faculty &amp; lecture management</span></h4>
+            <p>Freelance · <time datetime="2023">2023</time> · Android</p>
+            <p>Admins manage faculties, majors, subjects and accounts; teachers upload AES-encrypted lectures in chunks.</p>
+          </li>
+          <li>
+            <h4>Care For Sure (C4S) <span>Pharmacy finder</span></h4>
+            <p>Freelance · <time datetime="2022">2022</time></p>
+            <p>Finds the nearest pharmacy stocking a medication via nearby requests.</p>
+          </li>
+        </ul>
+      </section>
+
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
+      <ol>
+        <li>
+          <h3>Software Engineer (Flutter) · CSV Validation</h3>
+          <p>
+            Pharmaceutical Company, IT Department ·
+            <time datetime="2024-08">Aug 2024</time> – Present
+          </p>
+          <p>Deliver in-house apps end to end: requirements, design, development, testing, release and validation.</p>
+          <section aria-labelledby="csv-title">
+            <h4 id="csv-title">Computerized System Validation · EU GMP Annex 11 · GAMP 5</h4>
+            <p><time datetime="2025">2025</time> – Present</p>
+            <ul>
+              <li>5 apps validated so far, starting with a high-risk, custom-built (GAMP Cat. 5) production system.</li>
+              <li>Authored all bilingual (EN/AR) CSV documents: SOPs, plans, URS, risk, IQ/OQ/PQ, reports.</li>
+              <li>Each URS item traced to an OQ step and evidence; reviewed by the QA manager and ISO auditor.</li>
+            </ul>
+          </section>
+        </li>
+        <li>
+          <h3>Front-End Flutter Developer</h3>
+          <p>
+            MR-APPS Company ·
+            <time datetime="2024-02">Feb 2024</time> – <time datetime="2024-07">Jul 2024</time>
+          </p>
+          <p>Owned the full lifecycle: built Flutter UIs and turned business requirements into features.</p>
+        </li>
+        <li>
+          <h3>Lecturer</h3>
+          <p>Syrian Private University (SPU), Informatics Engineering · <time datetime="2023">2023</time></p>
+          <p>Taught C++ and Java OOP, supervised lab sessions and guided student Java projects.</p>
+        </li>
+        <li>
+          <h3>Freelance Flutter Developer (Remote)</h3>
+          <p>Various clients · <time datetime="2022">2022</time> – Present</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Tech stack -->
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Tech stack</h2>
+      <dl>
+        <div>
+          <dt>Languages &amp; platforms</dt>
+          <dd>Dart · Java · C++ · Android · iOS · Web</dd>
+        </div>
+        <div>
+          <dt>Architecture</dt>
+          <dd>Clean Architecture (feature-first) · MVVM · Offline-first · DI · OOP</dd>
+        </div>
+        <div>
+          <dt>State management</dt>
+          <dd>BLoC · Riverpod · Provider</dd>
+        </div>
+        <div>
+          <dt>Data &amp; APIs</dt>
+          <dd>REST · Dio/Retrofit · SQLite/SQLCipher · Secure Storage · MySQL · Firebase · Google Maps · Mapbox · Pusher · Gemini API</dd>
+        </div>
+        <div>
+          <dt>Delivery &amp; quality</dt>
+          <dd>Git · GitHub · GitLab · Codemagic · CI/CD (GitHub Actions) · Unit tests · Architecture tests</dd>
+          <dd>CI/CD and tests are used in private projects.</dd>
+        </div>
+        <div>
+          <dt>Regulated software</dt>
+          <dd>EU GMP Annex 11 · GAMP 5 · CSV (URS, risk, IQ/OQ/PQ) · ISO 9001</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Education & languages -->
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title">Education &amp; languages</h2>
+      <dl>
+        <div>
+          <dt>Education</dt>
+          <dd>Bachelor's Degree in Software Engineering · Damascus University · <time datetime="2018">2018</time>–<time datetime="2023">2023</time></dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>Arabic (native) · English (B2, upper-intermediate)</dd>
+        </div>
+      </dl>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <h2>Contact</h2>
+    <address>
+      <ul>
+        <li><a href="mailto:sssedraalllkateb@gmail.com">sssedraalllkateb@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sedra-alkhateeb-76795722a" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SedraAlkateb/" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </address>
+    <p><a href="assets/Sedra-Alkhateeb-CV.pdf" download>Download CV</a></p>
+    <p><small>© <time datetime="2026">2026</time> Sedra Alkhateeb</small></p>
+  </footer>
+
+</body>
+</html>

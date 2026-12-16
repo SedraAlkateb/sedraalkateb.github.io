@@ -1,0 +1,12 @@
+# Private planning notes: not part of the website
+PLAN.md
+
+# Theme "flash" demo: for learning only
+demo-flash/
+
+# Original photo (538 KB): the site uses the smaller -600 versions
+assets/images/sedra_alkhateeb_linkedin.jpg
+
+# Files Windows creates by itself in folders
+Thumbs.db
+desktop.ini

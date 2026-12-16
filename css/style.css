@@ -1,0 +1,1404 @@
+/* ==========================================================
+   Sedra Alkhateeb · Portfolio
+   Mobile first · colors in CSS variables · works in LTR & RTL
+   ========================================================== */
+
+
+/* ---------- 1. Font: Readex Pro (self-hosted, variable weight) ---------- */
+
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 160 700;
+  font-display: swap;
+  src: url("../assets/fonts/readex-pro-latin-wght-normal.woff2") format("woff2-variations"),
+       url("../assets/fonts/readex-pro-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+                 U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+                 U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Readex Pro";
+  font-style: normal;
+  font-weight: 160 700;
+  font-display: swap;
+  src: url("../assets/fonts/readex-pro-arabic-wght-normal.woff2") format("woff2-variations"),
+       url("../assets/fonts/readex-pro-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200E, U+2010-2011,
+                 U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+
+/* ---------- 2. Design tokens ---------- */
+/* 60% background · 30% card surfaces · 10% red accent */
+
+:root {
+  color-scheme: light;
+
+  --bg: #F4F2EE;
+  --surface: #FFFFFF;
+  --border: #E4E0D9;
+  --text: #141414;
+  --muted: #5C5853;
+  --accent: #D1131C;        /* links, focus ring, active states */
+  --accent-fill: #D1131C;   /* button background */
+  --on-accent: #FFFFFF;
+
+  /* Project covers stay dark in both themes (poster look) */
+  --cover-bg: #0D0D0E;
+  --cover-text: #FFFFFF;
+  --cover-muted: #BDB8B1;
+  --cover-red: #E3261F;
+  --cover-accent: #FF5247;
+  --cover-line: rgb(255 255 255 / 0.12);
+  --cover-fill: rgb(255 255 255 / 0.08);
+  --cover-border: #0D0D0E;
+
+  --font: "Readex Pro", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --gap: 12px;
+  --pad: 1.25rem;
+  --side: clamp(1rem, 4vw, 2rem);
+  --max: 1200px;
+  --header-h: 3.5rem;                       /* fixed header height, used to size the first screen */
+  --fold-space: clamp(1rem, 3vh, 2rem);     /* empty space under the first screen */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 220ms;
+}
+
+/* Dark theme: chosen by the toggle (step 4) ... */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0E0E0F;
+  --surface: #171718;
+  --border: #2B2B2D;
+  --text: #F2F0EC;
+  --muted: #A39E97;
+  --accent: #FF5247;
+  --cover-border: #2B2B2D;
+}
+
+/* ... or by the visitor's system setting, until they choose */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0E0E0F;
+    --surface: #171718;
+    --border: #2B2B2D;
+    --text: #F2F0EC;
+    --muted: #A39E97;
+    --accent: #FF5247;
+    --cover-border: #2B2B2D;
+  }
+}
+
+
+/* ---------- 3. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+:root:lang(ar) body {
+  line-height: 1.85;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p, ul, ol, dl, dd {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+address {
+  font-style: normal;
+}
+
+/* Text for screen readers only: hidden on screen, still read aloud */
+.visually-hidden {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+::selection {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Arabic letters must stay connected, so no letter-spacing anywhere in Arabic.
+   !important is needed to beat the more specific rules below (ids, labels). */
+:lang(ar) {
+  letter-spacing: 0 !important;
+}
+
+
+/* ---------- 4. Skip link ---------- */
+
+body > a[href="#main"] {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-fill);
+  color: var(--on-accent);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+body > a[href="#main"]:focus {
+  transform: none;
+}
+
+
+/* ---------- 5. Header ---------- */
+/* Mobile first: on phones the header shows the name + a menu button,
+   and the links live in a drawer. From 720px they move back into the bar (section 17). */
+
+body > header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: var(--header-h);
+  padding-block: 0.5rem;
+  padding-inline: max(var(--side), calc((100% - var(--max)) / 2));
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+body > header > a {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--text);
+}
+
+/* Round icon buttons: open menu, close menu */
+.menu-button,
+.menu-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Menu icon: two lines drawn with the top and bottom borders of one box */
+.menu-button::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 7px;
+  border-block: 1.5px solid currentColor;
+}
+
+/* Close icon: the same two lines, turned into an X */
+.menu-close::before,
+.menu-close::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 1rem;
+  block-size: 1.5px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.menu-close::after {
+  transform: rotate(-45deg);
+}
+
+/* ----- The drawer (phones) ----- */
+/* It is a popover: the browser opens/closes it from the buttons above,
+   closes it with Esc or a tap outside, and shows it above everything. */
+#site-menu {
+  --drawer-from: 100%;          /* hidden position: one full width to the side */
+  position: fixed;
+  inset: 0;
+  inset-inline-start: auto;     /* stick to the end side (right in English, left in Arabic) */
+  inline-size: min(20rem, 86vw);
+  block-size: 100vh;
+  block-size: 100dvh;
+  margin: 0;
+  padding: 0.75rem 1.5rem 2rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  border: 0;
+  border-inline-start: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transform: translateX(var(--drawer-from));
+  /* display and overlay change at the end of the closing animation, not at its start */
+  transition:
+    transform 320ms var(--ease),
+    display 320ms allow-discrete,
+    overlay 320ms allow-discrete;
+}
+
+[dir="rtl"] #site-menu {
+  --drawer-from: -100%;         /* in Arabic it comes from the left */
+}
+
+#site-menu:popover-open {
+  display: flex;
+  transform: translateX(0);
+}
+
+/* Where the opening animation starts from */
+@starting-style {
+  #site-menu:popover-open {
+    transform: translateX(var(--drawer-from));
+  }
+}
+
+/* Dark veil behind the drawer: fades in and out */
+#site-menu::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  opacity: 0;
+  transition:
+    opacity 320ms var(--ease),
+    display 320ms allow-discrete,
+    overlay 320ms allow-discrete;
+}
+
+#site-menu:popover-open::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  #site-menu:popover-open::backdrop {
+    opacity: 0;
+  }
+}
+
+.menu-close {
+  align-self: flex-end;
+}
+
+/* Big, easy-to-tap links */
+#site-menu nav a {
+  display: block;
+  padding-block: 0.875rem;
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+}
+
+#site-menu nav li + li {
+  border-top: 1px solid var(--border);
+}
+
+/* Appearance toggle. In the drawer: a full row with its text label.
+   aria-pressed says on/off; the label stays "Dark mode". */
+#theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  inline-size: 100%;
+  margin-top: auto;             /* sits at the bottom of the drawer */
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Half black, half light disc that turns when the theme changes */
+#theme-toggle::after {
+  content: "";
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--text);
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--text) 50%, var(--surface) 50%);
+  transition: transform 480ms var(--ease);
+}
+
+#theme-toggle[aria-pressed="true"]::after {
+  transform: rotate(180deg);
+}
+
+
+/* ---------- 6. Page layout ---------- */
+
+main {
+  display: grid;
+  gap: var(--gap);
+  padding-block: var(--gap) 0;
+  padding-inline: max(var(--side), calc((100% - var(--max)) / 2));
+}
+
+/* Every bento tile shares one look: surface, 1px border, round corners */
+.card,
+#highlights,
+#experience,
+#skills,
+#education,
+body > footer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--pad);
+}
+
+/* Small label at the top of a tile */
+#highlights > h2,
+#experience > h2,
+#skills > h2,
+#education > h2,
+body > footer > h2 {
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Metadata line under a title: plain text separated by · */
+h3 + p,
+h4 + p {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. Intro bento ---------- */
+
+/* First screen: at least as tall as the visible screen under the header,
+   with --fold-space left empty at the bottom. min-height (not height) so
+   nothing is cut when the content is taller than the screen (phones). */
+#intro {
+  min-height: calc(100vh - var(--header-h) - var(--gap) - var(--fold-space));
+  min-height: calc(100svh - var(--header-h) - var(--gap) - var(--fold-space));
+  margin-bottom: var(--fold-space);
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr auto;   /* extra height goes to the bio row, not to the photo row */
+  grid-template-areas:
+    "bio    bio"
+    "photo  social";
+}
+
+.card-bio    { grid-area: bio; }
+.card-photo  { grid-area: photo; }
+.card-social { grid-area: social; }
+
+/* Bio */
+.card-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  /* min(…, 5vh): on short screens the padding shrinks too */
+  padding: clamp(1.5rem, min(1rem + 2.5vw, 5vh), 2.75rem);
+}
+
+.card-bio h1 {
+  /* grows with the screen width, but never taller than 11% of the screen height */
+  font-size: clamp(2.5rem, min(1.6rem + 4.2vw, 11vh), 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.card-bio hgroup p {
+  margin-top: 0.75rem;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.3125rem);
+  color: var(--muted);
+}
+
+.card-bio > p:first-of-type {
+  max-width: 62ch;
+}
+
+/* Availability line, with a short red rule instead of a status dot */
+.card-bio > p:nth-last-of-type(2) {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.card-bio > p:nth-last-of-type(2)::before {
+  content: "";
+  flex: none;
+  inline-size: 1.5rem;
+  block-size: 2px;
+  background: var(--accent-fill);
+}
+
+/* Action buttons */
+.card-bio > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: auto;
+}
+
+a[download],
+.card-bio a[href^="mailto:"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.875rem;
+  padding-inline: 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+
+a[download] {
+  background: var(--accent-fill);
+  color: var(--on-accent);
+}
+
+a[download]::after {
+  content: "↓";
+}
+
+.card-bio a[href^="mailto:"] {
+  border-color: var(--text);
+  color: var(--text);
+}
+
+/* Photo */
+.card-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;          /* portrait shape at every screen size */
+  align-self: stretch;          /* same height as the links card next to it */
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  transition: transform 600ms var(--ease);
+}
+
+/* Social links: under the photo on desktop, beside it on phones and tablets */
+.card-social {
+  display: flex;
+  
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.card-social li + li {
+  border-top: 1px solid var(--border);
+}
+
+.card-social a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.625rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+
+/* ---------- 8. Arrows on outgoing links ---------- */
+
+.card-social a::after,
+.project-body > p:last-child a::after,
+.more-projects a::after,
+body > footer address li + li a::after {
+  content: "↗";
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+
+[dir="rtl"] .card-social a::after,
+[dir="rtl"] .project-body > p:last-child a::after,
+[dir="rtl"] .more-projects a::after,
+[dir="rtl"] body > footer address li + li a::after {
+  content: "↖";
+}
+
+
+/* Small text links get a taller tap area (at least 24px, WCAG 2.2) without looking bigger */
+.project-body > p:last-child a,
+.more-projects a,
+body > footer address li + li a {
+  display: inline-block;
+  padding-block: 0.3rem;
+}
+
+
+/* ---------- 9. Highlights ---------- */
+
+#highlights dl {
+  
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem var(--gap);
+}
+
+/* Number first, label under it (the HTML keeps label first for screen readers) */
+#highlights dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.375rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+#highlights dl > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+#highlights dd {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+#highlights dt {
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+
+/* ---------- 10. Work ---------- */
+/* Each project = a drawn phone (an illustration instead of a screenshot)
+   + a text body. All phones share one look in both themes:
+   black body, white screen, and one red element that shows the app's key action. */
+
+#work {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+}
+
+#work > h2 {
+  padding-bottom: 0.25rem;
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  letter-spacing: -0.035em;
+}
+
+.project {
+  --phone-body: #0D0D0E;
+  --phone-edge: #3A3A3C;
+  --phone-screen: #FFFFFF;
+  --phone-ink: #141414;
+  --phone-soft: #E6E2DC;
+  --phone-field: #CFC9C1;
+  --phone-map: #EEEBE6;
+  --phone-block: #DCD6CD;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The stage the phone stands on. The stage's lower edge crops the phone,
+   so only its top part shows (like a phone rising from a table). */
+.project-visual {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  block-size: 15rem;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+  padding-top: 2rem;
+  overflow: hidden;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.phone {
+  flex: none;
+  inline-size: min(11rem, 62%);
+  block-size: auto;
+  transition: transform 500ms var(--ease);
+}
+
+/* Shapes inside the phone drawings (SVG classes) */
+.ph-body   { fill: var(--phone-body); stroke: var(--phone-edge); stroke-width: 1.5; }
+.ph-screen { fill: var(--phone-screen); }
+.ph-ink    { fill: var(--phone-ink); }
+.ph-soft   { fill: var(--phone-soft); }
+.ph-line   { stroke: var(--phone-soft); stroke-width: 1.5; }
+.ph-field  { fill: none; stroke: var(--phone-field); stroke-width: 1.5; }
+.ph-accent { fill: var(--cover-red); }
+.ph-halo   { fill: var(--cover-red); opacity: 0.18; }
+.ph-map    { fill: var(--phone-map); }
+.ph-block  { fill: var(--phone-block); }
+.ph-road   { stroke: #FFFFFF; stroke-width: 10; stroke-linecap: round; }
+
+/* Text part of a project */
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: var(--pad);
+}
+
+.project h3 {
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+  letter-spacing: -0.025em;
+}
+
+/* Second half of a title (what the app is), on its own quieter line */
+.project h3 span,
+.more-projects h4 span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+/* Links row at the bottom of each project */
+.project-body > p:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+  color: var(--muted);
+}
+
+.project-body > p:last-child a {
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.project-body > p:last-child a:hover {
+  color: var(--accent);
+}
+
+/* Featured project: a dark tile; the tile itself is the phone's stage */
+.project-featured {
+  border-color: var(--cover-border);
+  background: var(--cover-bg);
+  color: var(--cover-text);
+}
+
+.project-featured .project-visual {
+  background: transparent;
+  border-bottom-color: rgb(255 255 255 / 0.12);
+}
+
+.project-featured h3 {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.project-featured h3 span,
+.project-featured h3 + p,
+.project-featured dt {
+  color: var(--cover-muted);
+}
+
+.project-featured .project-body > p:nth-of-type(2) {
+  max-width: 52ch;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.project-featured .project-body > p:last-child,
+.project-featured .project-body > p:last-child a {
+  color: var(--cover-text);
+}
+
+.project-featured .project-body > p:last-child a:hover {
+  color: var(--cover-accent);
+}
+
+/* More projects: an index list, one row per project */
+.more-projects > h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  letter-spacing: -0.02em;
+}
+
+.more-projects ul {
+  display: grid;
+}
+
+.more-projects li {
+  display: grid;
+  align-items: start;
+  gap: 0.25rem 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.more-projects h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.more-projects h4 span {
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+}
+
+.more-projects li > p:nth-of-type(2) {
+  font-size: 0.9375rem;
+}
+
+.more-projects li > p:nth-of-type(3) {
+  font-size: 0.875rem;
+}
+
+.more-projects a {
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+
+/* ---------- 11. Project details (<details>) ---------- */
+
+details {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-featured details {
+  border-color: rgb(255 255 255 / 0.16);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  line-height: 1;
+  transition: transform var(--dur) var(--ease);
+}
+
+details[open] > summary::after {
+  transform: rotate(45deg);
+}
+
+details > :not(summary) {
+  margin-top: 0.875rem;
+}
+
+details dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.375rem 1rem;
+  font-size: 0.9375rem;
+}
+
+details dt {
+  color: var(--muted);
+}
+
+/* Short dash bullets for lists inside details and the CSV block */
+details ul,
+#experience section ul {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+details li,
+#experience section li {
+  position: relative;
+  padding-inline-start: 1rem;
+}
+
+details li::before,
+#experience section li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.8em;
+  inline-size: 0.4rem;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+
+/* ---------- 12. Experience ---------- */
+
+#experience ol {
+  display: grid;
+}
+
+#experience ol > li {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+#experience ol > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+#experience h3 {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+#experience ol > li > p:nth-of-type(2) {
+  font-size: 0.9375rem;
+}
+
+/* CSV highlight: one thin red rule, no box inside a box */
+#experience section {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.75rem;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--accent-fill);
+}
+
+#experience section h4 {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+#experience section ul {
+  margin-top: 0.25rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 13. Tech stack ---------- */
+
+#skills dl {
+  display: grid;
+  counter-reset: skill;
+}
+
+#skills dl > div {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--border);
+  counter-increment: skill;
+}
+
+#skills dl > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* 01, 02, 03 ... instead of icons */
+#skills dl > div::before {
+  content: counter(skill, decimal-leading-zero);
+  grid-row: 1;
+  padding-top: 0.15rem;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* Keep the name and the list in the second column, next to the number */
+#skills dt,
+#skills dd {
+  grid-column: 2;
+}
+
+#skills dt {
+  font-weight: 500;
+}
+
+#skills dd {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+#skills dd + dd {
+  font-size: 0.8125rem;
+}
+
+
+/* ---------- 14. Education & languages ---------- */
+
+#education dl {
+  display: grid;
+  gap: 1rem;
+}
+
+#education dl > div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+#education dt {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 15. Contact (footer): an inverted tile to close the page ---------- */
+
+body > footer {
+  display: grid;
+  gap: 1.5rem;
+  margin-block: var(--gap) 2rem;
+  margin-inline: max(var(--side), calc((100% - var(--max)) / 2));
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+body > footer > h2 {
+  margin-bottom: 0;
+  color: inherit;
+  opacity: 0.7;
+}
+
+body > footer address ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+}
+
+body > footer address li:first-child {
+  flex-basis: 100%;
+}
+
+body > footer address li:first-child a {
+  font-size: clamp(1.25rem, 0.9rem + 2.4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+body > footer address a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body > footer a:hover {
+  color: inherit;
+  opacity: 0.75;
+}
+
+body > footer a[download]:hover {
+  color: var(--on-accent);
+}
+
+body > footer > p:last-child {
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--bg) 20%, transparent);
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+
+/* ---------- 16. Hover motion (transform & opacity only) ---------- */
+
+@media (hover: hover) {
+  /* The phone rises a little when the visitor points at its project */
+  .project:hover .phone {
+    transform: translateY(-8px);
+  }
+
+  .card-photo:hover img {
+    transform: scale(1.03);
+  }
+
+  a[download]:hover,
+  .card-bio a[href^="mailto:"]:hover {
+    transform: translateY(-1px);
+    opacity: 0.88;
+  }
+
+  .card-bio a[href^="mailto:"]:hover {
+    color: var(--text);
+  }
+
+  #theme-toggle:hover::after {
+    transform: rotate(-35deg);
+  }
+
+  #theme-toggle[aria-pressed="true"]:hover::after {
+    transform: rotate(145deg);
+  }
+
+  .card-social a:hover::after,
+  .project-body > p:last-child a:hover::after,
+  .more-projects a:hover::after,
+  body > footer address li + li a:hover::after {
+    transform: translate(2px, -2px);
+  }
+
+  [dir="rtl"] .card-social a:hover::after,
+  [dir="rtl"] .project-body > p:last-child a:hover::after,
+  [dir="rtl"] .more-projects a:hover::after,
+  [dir="rtl"] body > footer address li + li a:hover::after {
+    transform: translate(-2px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ---------- 17. Header from 720px: links back in the bar, no drawer ---------- */
+
+@media (min-width: 720px) {
+  .menu-button,
+  .menu-close {
+    display: none;
+  }
+
+  /* Undo the drawer: a normal row at the end of the header */
+  #site-menu {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: none;
+    transition: none;
+    overflow: visible;
+  }
+
+  #site-menu nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem 1.125rem;
+  }
+
+  #site-menu nav li + li {
+    border-top: 0;
+  }
+
+  #site-menu nav a {
+    display: inline;
+    padding: 0;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  #site-menu nav a:hover {
+    color: var(--text);
+  }
+
+  #site-menu nav a[hreflang] {
+    padding-inline-start: 1.125rem;
+    border-inline-start: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* The toggle becomes a small round icon */
+  #theme-toggle {
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    margin-top: 0;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  #theme-toggle::after {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    background: linear-gradient(90deg, var(--text) 50%, var(--bg) 50%);
+  }
+
+  /* Its text stays for screen readers only (same trick as .visually-hidden) */
+  .toggle-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+
+/* ---------- 18. Tablet: 720px and up ---------- */
+
+@media (min-width: 720px) {
+  :root {
+    --gap: 14px;
+    --pad: 1.5rem;
+  }
+
+  #highlights dl {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #highlights dl > div:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  #work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "title    title"
+      "featured featured"
+      "doforma  jari"
+      "more     more";
+  }
+
+  #work > h2                        { grid-area: title; }
+  .project-featured                 { grid-area: featured; }
+  #work [aria-labelledby="p-doforma"] { grid-area: doforma; }
+  #work [aria-labelledby="p-jari"]    { grid-area: jari; }
+  .more-projects                    { grid-area: more; }
+
+  /* Featured: text on one side, phone on the other, phone cropped by the tile's edge */
+  .project-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    grid-template-areas: "body visual";
+    column-gap: var(--pad);
+  }
+
+  /* All text sits together at the bottom of the tile */
+  .project-featured .project-body {
+    grid-area: body;
+    padding-top: 0;
+    justify-content: flex-end;
+  }
+
+  .project-featured .project-body > p:last-child {
+    margin-top: 0;
+  }
+
+  /* The phone stands on the tile's bottom edge, which hides its lower part */
+  .project-featured .project-visual {
+    grid-area: visual;
+    align-items: flex-end;
+    block-size: auto;
+    min-block-size: 20rem;
+    margin: 0;
+    margin-block-end: calc(var(--pad) * -1);
+    padding-top: 0;
+    border-bottom: 0;
+  }
+
+  .project-featured .phone {
+    inline-size: min(15rem, 100%);
+    margin-block-end: -6rem;
+  }
+
+  /* More projects: name | description | links on one row */
+  .more-projects li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 0.7fr);
+    grid-template-areas:
+      "name desc links"
+      "meta desc links";
+  }
+
+  .more-projects h4                  { grid-area: name; }
+  .more-projects h4 + p              { grid-area: meta; }
+  .more-projects li > p:nth-of-type(2) { grid-area: desc; }
+  .more-projects li > p:nth-of-type(3) { grid-area: links; justify-self: end; text-align: end; }
+}
+
+
+/* ---------- 19. Desktop: 1024px and up ---------- */
+
+@media (min-width: 1024px) {
+  :root {
+    --gap: 16px;
+    --pad: 1.75rem;
+  }
+
+  main {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "intro intro intro  intro"
+      "high  high  high   high"
+      "work  work  work   work"
+      "exp   exp   skills skills"
+      "exp   exp   edu    edu";
+    align-items: start;
+  }
+
+  #intro      { grid-area: intro; }
+  #highlights { grid-area: high; }
+  #work       { grid-area: work; }
+  #experience { grid-area: exp; align-self: stretch; }
+  #skills     { grid-area: skills; }
+  #education  { grid-area: edu; align-self: stretch; }
+
+  /* Bio takes 3 columns; the last column has the photo with the links under it.
+     Row 1 (photo): up to 22.5rem, but it shrinks on short screens so the
+     first screen still fits. Row 2 (links) takes whatever height is left. */
+  #intro {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 22.5rem) 1fr;
+    grid-template-areas:
+      "bio bio bio photo"
+      "bio bio bio social";
+  }
+
+  .card-photo {
+    aspect-ratio: auto;   /* the row decides the height here */
+    min-height: 0;
+  }
+
+  #highlights dl {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  #work {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "title    title    title    title"
+      "featured featured doforma  jari"
+      "more     more     more     more";
+  }
+
+  /* Featured takes 2 of 4 columns and one row (same height as DoForma and JARI) */
+  .project-featured h3 {
+    font-size: clamp(1.75rem, 1.2rem + 1vw, 2.25rem);
+  }
+}
+
+
+/* ---------- 20. Desktop with enough height: first screen = exactly one screen ---------- */
+/* min-height (section 7) is only a minimum: when the photo + links are taller than
+   the screen, the box grows. Here we give #intro an exact height instead, so the
+   photo row (minmax(0, 22.5rem)) has to shrink to fit. Only from 480px of height,
+   so the bio text always has room. */
+
+@media (min-width: 1024px) and (min-height: 480px) {
+  #intro {
+    height: calc(100vh - var(--header-h) - var(--gap) - var(--fold-space));
+    height: calc(100svh - var(--header-h) - var(--gap) - var(--fold-space));
+  }
+}
