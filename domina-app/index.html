@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Domina App · Case study · Sedra Alkhateeb</title>
+  <meta name="description" content="Case study: an offline-first Flutter app for 200+ medical reps and 40+ managers, built with Clean Architecture, BLoC and an encrypted local database.">
+  <link rel="canonical" href="https://sedraalkateb.github.io/domina-app/">
+  <!-- Same page in two languages: tells search engines which URL is which -->
+  <link rel="alternate" hreflang="en" href="https://sedraalkateb.github.io/domina-app/">
+  <link rel="alternate" hreflang="ar" href="https://sedraalkateb.github.io/ar/domina-app/">
+  <link rel="alternate" hreflang="x-default" href="https://sedraalkateb.github.io/domina-app/">
+  <!-- Link preview on LinkedIn, WhatsApp, X... -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sedraalkateb.github.io/domina-app/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:title" content="Domina App · Case study · Sedra Alkhateeb">
+  <meta property="og:description" content="Offline-first Flutter app for 200+ medical reps: Clean Architecture, BLoC, encrypted SQLite, architecture tests.">
+  <meta property="og:image" content="https://sedraalkateb.github.io/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sedra Alkhateeb, Flutter Developer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/case-study.css">
+  <script>
+    // Apply the saved theme before the page is drawn, so it never flashes in the wrong one.
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (error) {}
+  </script>
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <a href="../">Sedra Alkhateeb</a>
+
+    <button type="button" class="menu-button" popovertarget="site-menu">
+      <span class="visually-hidden">Menu</span>
+    </button>
+
+    <div id="site-menu" popover>
+      <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide">
+        <span class="visually-hidden">Close menu</span>
+      </button>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="../#work">Work</a></li>
+          <li><a href="../#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="../ar/domina-app/" hreflang="ar" lang="ar">العربية</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" aria-pressed="false" title="Dark mode">
+        <span class="toggle-label">Dark mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="cs-main">
+
+    <!-- Hero: the same dark poster look as the project tile on the home page -->
+    <section class="card cs-hero cs-wide" aria-labelledby="cs-title">
+      <a class="cs-back" href="../#work">← Selected work</a>
+      <p class="cs-eyebrow">Case study</p>
+      <h1 id="cs-title">Domina App <span>Medical field-force platform</span></h1>
+      <p class="cs-tags">In-house · Offline-first · iOS · Android</p>
+      <p class="cs-lede">
+        An offline-first Flutter app that 200+ medical reps and 40+ managers across
+        cities use to log visits, samples and prescriptions, and to follow product plans.
+      </p>
+      <dl class="cs-facts">
+        <div><dt>Medical reps</dt><dd>200+</dd></div>
+        <div><dt>Managers</dt><dd>40+</dd></div>
+        <div><dt>Use cases</dt><dd>~100</dd></div>
+        <div><dt>User roles</dt><dd>4</dd></div>
+        <div><dt>Languages (AR · EN)</dt><dd>2</dd></div>
+      </dl>
+    </section>
+
+    <!-- Why there are no screenshots -->
+    <aside class="card cs-note cs-wide">
+      <p>
+        <strong>Company work under NDA.</strong>
+        The code is private, so this page explains how I built the app,
+        without screenshots, real data or source code.
+      </p>
+    </aside>
+
+    <section class="card cs-section" aria-labelledby="cs-problem">
+      <h2 id="cs-problem">The problem</h2>
+      <h3>Field work with weak signal</h3>
+      <p>
+        Medical reps spend the day on the road, visiting doctors, hospitals and
+        pharmacies in several cities, often with a weak connection.
+        Each visit has to be logged with the products and samples given,
+        the active product plan has to be followed, and prescriptions recorded.
+      </p>
+      <p class="cs-muted">
+        Managers need to follow the team's work and review reports and plans.
+      </p>
+    </section>
+
+    <section class="card cs-section" aria-labelledby="cs-role">
+      <h2 id="cs-role">My role</h2>
+      <h3>Main developer and project lead</h3>
+      <p>
+        Software Engineer (Flutter) at Domina Pharmaceuticals, in a small team that
+        builds in-house apps end to end.
+      </p>
+      <ul class="cs-list">
+        <li>Requirements, design, development, testing and release</li>
+        <li>App architecture and code rules for the team</li>
+        <li>Release on iOS (App Store, internal) and Android (in-house)</li>
+      </ul>
+    </section>
+
+    <!-- Architecture: drawn in HTML so it reflows on phones and follows the theme -->
+    <section class="card cs-section cs-wide" aria-labelledby="cs-arch-title">
+      <h2 id="cs-arch-title">Architecture</h2>
+      <h3>Clean Architecture + BLoC</h3>
+      <p>
+        Three layers and one dependency rule: <strong>Presentation → Domain ← Data</strong>.
+        The domain is pure Dart, so the business rules do not depend on Flutter,
+        the network or the database.
+      </p>
+
+      <figure class="cs-arch">
+        <div class="cs-layer">
+          <h4>Presentation <small>Flutter</small></h4>
+          <p>Pages · Widgets · BLoC (events in, states out)</p>
+        </div>
+        <p class="cs-arrow" aria-hidden="true">↓ depends on</p>
+        <div class="cs-layer cs-layer-core">
+          <h4>Domain <small>Pure Dart</small></h4>
+          <p>Models · Repository interfaces · ~100 use cases</p>
+        </div>
+        <p class="cs-arrow" aria-hidden="true">↑ implements</p>
+        <div class="cs-layer">
+          <h4>Data <small>Repository implementations</small></h4>
+          <div class="cs-sources">
+            <p class="cs-source"><b>Remote</b> REST API with Dio + Retrofit</p>
+            <p class="cs-source"><b>Local</b> SQLite encrypted with SQLCipher, plus secure storage</p>
+          </div>
+        </div>
+        <figcaption>
+          Dependencies are wired with <code>get_it</code>; models are immutable with <code>freezed</code>.
+        </figcaption>
+      </figure>
+
+      <h4>One request, end to end</h4>
+      <ol class="cs-flow" aria-label="Request flow">
+        <li><span>Page</span></li>
+        <li><span>BLoC</span></li>
+        <li><span>Use case</span></li>
+        <li><span>Repository</span></li>
+        <li><span>Remote / Local</span></li>
+      </ol>
+      <p class="cs-muted">
+        The answer comes back as <code>Either&lt;Failure, T&gt;</code> (dartz), and the BLoC
+        turns it into a state. Every error is handled on purpose, not by a crash.
+      </p>
+    </section>
+
+    <section class="card cs-section cs-wide" aria-labelledby="cs-offline">
+      <h2 id="cs-offline">Offline-first</h2>
+      <h3>Works on the road, syncs with the server</h3>
+      <ol class="cs-steps">
+        <li>
+          <h4>Log in the field</h4>
+          <p>Reps record visits, products, samples and prescriptions wherever they are.</p>
+        </li>
+        <li>
+          <h4>Stored encrypted</h4>
+          <p>Data lives on the device in SQLite encrypted with SQLCipher; sensitive values go in <code>flutter_secure_storage</code>.</p>
+        </li>
+        <li>
+          <h4>Synced with the API</h4>
+          <p>The local database syncs with the server through the REST API.</p>
+        </li>
+        <li>
+          <h4>Failures are traced</h4>
+          <p>Crashlytics logs trace failed sync uploads, so field issues can be found and fixed.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card cs-section cs-wide" aria-labelledby="cs-roles-title">
+      <h2 id="cs-roles-title">Roles &amp; features</h2>
+      <h3>One app, four roles</h3>
+      <p>Each user sees what fits their role: a medical rep, or one of three supervisor levels.</p>
+      <div class="cs-roles">
+        <div class="cs-role">
+          <h4>Medical rep</h4>
+          <ul class="cs-list">
+            <li>Doctors, hospitals and pharmacies by area or specialty</li>
+            <li>Visits with products and samples</li>
+            <li>Active product plan: quantities and period</li>
+            <li>Prescriptions: add, edit and view</li>
+            <li>Local notifications</li>
+          </ul>
+        </div>
+        <div class="cs-role">
+          <h4>Supervisors <span>Senior · Team Leader · Supervisor</span></h4>
+          <ul class="cs-list">
+            <li>Visit reports</li>
+            <li>Plan management and review</li>
+            <li>Stock report and doctor search</li>
+            <li>Rep profiles</li>
+            <li>Admin dashboard</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cs-muted">Arabic (right to left) and English across the whole app.</p>
+    </section>
+
+    <section class="card cs-section" aria-labelledby="cs-quality">
+      <h2 id="cs-quality">Quality</h2>
+      <h3>Rules the tests enforce</h3>
+      <p>Architecture tests check the code automatically, so the structure stays clean as the app grows:</p>
+      <ul class="cs-list">
+        <li>Layers stay isolated</li>
+        <li>Naming conventions</li>
+        <li>No <code>print()</code> calls</li>
+        <li>Every BLoC event is handled</li>
+        <li>Resources are disposed</li>
+        <li>Models are immutable</li>
+      </ul>
+      <p class="cs-muted">
+        Plus unit tests for repositories, networking and BLoCs, Firebase Analytics and
+        Crashlytics in production, and Codemagic for CI/CD.
+      </p>
+    </section>
+
+    <section class="card cs-section" aria-labelledby="cs-outcome">
+      <h2 id="cs-outcome">Outcome</h2>
+      <h3>In daily use</h3>
+      <ul class="cs-list">
+        <li>Released on the App Store as an internal app; Android distributed in-house.</li>
+        <li>Used by 200+ medical reps and 40+ managers across cities.</li>
+        <li>About 100 use cases across four roles, in Arabic and English.</li>
+      </ul>
+    </section>
+
+    <section class="card cs-section cs-wide" aria-labelledby="cs-stack">
+      <h2 id="cs-stack">Tech stack</h2>
+      <ul class="cs-stack">
+        <li>Flutter</li>
+        <li>Dart</li>
+        <li>BLoC</li>
+        <li>get_it</li>
+        <li>dartz</li>
+        <li>freezed</li>
+        <li>json_serializable</li>
+        <li>Dio</li>
+        <li>Retrofit</li>
+        <li>SQLCipher</li>
+        <li>flutter_secure_storage</li>
+        <li>easy_localization</li>
+        <li>Firebase Analytics</li>
+        <li>Crashlytics</li>
+        <li>Codemagic</li>
+      </ul>
+    </section>
+
+    <nav class="card cs-next cs-wide" aria-label="More">
+      <a href="../#work">← Back to selected work</a>
+      <a href="../assets/Sedra-Alkhateeb-CV.pdf" download>Download CV</a>
+    </nav>
+
+  </main>
+
+  <footer id="contact">
+    <h2>Contact</h2>
+    <address>
+      <ul>
+        <li><a href="mailto:engsedraalkhateeb@gmail.com">engsedraalkhateeb@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sedra-alkhateeb" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SedraAlkateb/" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </address>
+    <p><small>© <time datetime="2026">2026</time> Sedra Alkhateeb</small></p>
+  </footer>
+
+</body>
+</html>
