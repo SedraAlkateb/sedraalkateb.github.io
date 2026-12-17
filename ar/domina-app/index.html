@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Domina App · دراسة حالة · سيدرا الخطيب</title>
+  <meta name="description" content="دراسة حالة: تطبيق Flutter يعمل دون اتصال لأكثر من 200 مندوب طبي و40 مديراً، مبني بـClean Architecture وBLoC وقاعدة بيانات محلية مشفّرة.">
+  <link rel="canonical" href="https://sedraalkateb.github.io/ar/domina-app/">
+  <!-- Same page in two languages: tells search engines which URL is which -->
+  <link rel="alternate" hreflang="en" href="https://sedraalkateb.github.io/domina-app/">
+  <link rel="alternate" hreflang="ar" href="https://sedraalkateb.github.io/ar/domina-app/">
+  <link rel="alternate" hreflang="x-default" href="https://sedraalkateb.github.io/domina-app/">
+  <!-- Link preview on LinkedIn, WhatsApp, X... -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://sedraalkateb.github.io/ar/domina-app/">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Domina App · دراسة حالة · سيدرا الخطيب">
+  <meta property="og:description" content="تطبيق Flutter يعمل دون اتصال لأكثر من 200 مندوب طبي: Clean Architecture وBLoC وSQLite مشفّرة واختبارات معمارية.">
+  <meta property="og:image" content="https://sedraalkateb.github.io/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="سيدرا الخطيب، مطوّرة Flutter">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/case-study.css">
+  <script>
+    // Apply the saved theme before the page is drawn, so it never flashes in the wrong one.
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (error) {}
+  </script>
+  <script src="../../js/main.js" defer></script>
+</head>
+<body>
+
+  <a href="#main">انتقل إلى المحتوى الرئيسي</a>
+
+  <header>
+    <a href="../">سيدرا الخطيب</a>
+
+    <button type="button" class="menu-button" popovertarget="site-menu">
+      <span class="visually-hidden">القائمة</span>
+    </button>
+
+    <div id="site-menu" popover>
+      <button type="button" class="menu-close" popovertarget="site-menu" popovertargetaction="hide">
+        <span class="visually-hidden">إغلاق القائمة</span>
+      </button>
+      <nav aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a href="../#work">أعمالي</a></li>
+          <li><a href="../#experience">الخبرة</a></li>
+          <li><a href="#contact">تواصل</a></li>
+          <li><a href="../../domina-app/" hreflang="en" lang="en">English</a></li>
+        </ul>
+      </nav>
+      <button type="button" id="theme-toggle" aria-pressed="false" title="الوضع الداكن">
+        <span class="toggle-label">الوضع الداكن</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="cs-main">
+
+    <!-- Hero: the same dark poster look as the project tile on the home page -->
+    <section class="card cs-hero cs-wide" aria-labelledby="cs-title">
+      <a class="cs-back" href="../#work">→ العودة إلى أعمالي</a>
+      <p class="cs-eyebrow">دراسة حالة</p>
+      <h1 id="cs-title">Domina App <span>منصة الفريق الطبي الميداني</span></h1>
+      <p class="cs-tags">داخل الشركة · offline-first · iOS · Android</p>
+      <p class="cs-lede">
+        تطبيق Flutter يعمل دون اتصال، يستخدمه أكثر من 200 مندوب طبي و40 مديراً في مدن مختلفة
+        لتسجيل الزيارات والعينات والوصفات الطبية ومتابعة خطط المنتجات.
+      </p>
+      <dl class="cs-facts">
+        <div><dt>مندوب طبي</dt><dd><bdi dir="ltr">200+</bdi></dd></div>
+        <div><dt>مدير</dt><dd><bdi dir="ltr">40+</bdi></dd></div>
+        <div><dt>حالة استخدام (use case)</dt><dd><bdi dir="ltr">~100</bdi></dd></div>
+        <div><dt>أدوار المستخدمين</dt><dd>4</dd></div>
+        <div><dt>لغتان (العربية · الإنكليزية)</dt><dd>2</dd></div>
+      </dl>
+    </section>
+
+    <!-- Why there are no screenshots -->
+    <aside class="card cs-note cs-wide">
+      <p>
+        <strong>عمل لصالح الشركة وتحت اتفاقية سرية (NDA).</strong>
+        الكود خاص، لذلك تشرح هذه الصفحة كيف بنيتُ التطبيق،
+        دون لقطات شاشة أو بيانات حقيقية أو كود مصدري.
+      </p>
+    </aside>
+
+    <section class="card cs-section" aria-labelledby="cs-problem">
+      <h2 id="cs-problem">المشكلة</h2>
+      <h3>عمل ميداني باتصال ضعيف</h3>
+      <p>
+        يقضي المندوبون الطبيون يومهم في التنقّل لزيارة الأطباء والمستشفيات والصيدليات
+        في عدة مدن، وغالباً مع اتصال ضعيف. يجب تسجيل كل زيارة مع المنتجات والعينات
+        المقدَّمة، ومتابعة خطة المنتجات النشطة، وتسجيل الوصفات الطبية.
+      </p>
+      <p class="cs-muted">
+        ويحتاج المديرون إلى متابعة عمل الفريق ومراجعة التقارير والخطط.
+      </p>
+    </section>
+
+    <section class="card cs-section" aria-labelledby="cs-role">
+      <h2 id="cs-role">دوري</h2>
+      <h3>المطوّرة الرئيسية وقائدة المشروع</h3>
+      <p>
+        مهندسة برمجيات (Flutter) في Domina Pharmaceuticals، ضمن فريق صغير
+        يبني التطبيقات الداخلية من البداية إلى النهاية.
+      </p>
+      <ul class="cs-list">
+        <li>المتطلبات والتصميم والتطوير والاختبار والنشر</li>
+        <li>معمارية التطبيق وقواعد الكود للفريق</li>
+        <li>النشر على iOS (App Store كتطبيق داخلي) وAndroid (توزيع داخل الشركة)</li>
+      </ul>
+    </section>
+
+    <!-- Architecture: drawn in HTML so it reflows on phones and follows the theme -->
+    <section class="card cs-section cs-wide" aria-labelledby="cs-arch-title">
+      <h2 id="cs-arch-title">المعمارية</h2>
+      <h3>Clean Architecture مع BLoC</h3>
+      <p>
+        ثلاث طبقات وقاعدة اعتماد واحدة: <strong dir="ltr">Presentation → Domain ← Data</strong>.
+        طبقة Domain مكتوبة بـDart فقط، فلا تعتمد قواعد العمل على Flutter
+        ولا على الشبكة أو قاعدة البيانات.
+      </p>
+
+      <figure class="cs-arch">
+        <div class="cs-layer">
+          <h4>Presentation <small>واجهة Flutter</small></h4>
+          <p>الصفحات · الـWidgets · BLoC (أحداث تدخل وحالات تخرج)</p>
+        </div>
+        <p class="cs-arrow" aria-hidden="true">↓ تعتمد على</p>
+        <div class="cs-layer cs-layer-core">
+          <h4>Domain <small>Dart فقط</small></h4>
+          <p>النماذج · واجهات المستودعات · حوالي 100 حالة استخدام (use case)</p>
+        </div>
+        <p class="cs-arrow" aria-hidden="true">↑ تنفّذ واجهاتها</p>
+        <div class="cs-layer">
+          <h4>Data <small>تنفيذ المستودعات</small></h4>
+          <div class="cs-sources">
+            <p class="cs-source"><b>Remote</b> REST API عبر Dio وRetrofit</p>
+            <p class="cs-source"><b>Local</b> SQLite مشفّرة بـSQLCipher، مع تخزين آمن</p>
+          </div>
+        </div>
+        <figcaption>
+          حقن الاعتماديات عبر <code>get_it</code>، والنماذج غير قابلة للتعديل بفضل <code>freezed</code>.
+        </figcaption>
+      </figure>
+
+      <h4>طلب واحد من البداية إلى النهاية</h4>
+      <ol class="cs-flow" dir="ltr" aria-label="مسار الطلب">
+        <li><span>Page</span></li>
+        <li><span>BLoC</span></li>
+        <li><span>Use case</span></li>
+        <li><span>Repository</span></li>
+        <li><span>Remote / Local</span></li>
+      </ol>
+      <p class="cs-muted">
+        تعود النتيجة على شكل <code dir="ltr">Either&lt;Failure, T&gt;</code> (من dartz)، ويحوّلها BLoC
+        إلى حالة. كل خطأ يُعالَج بشكل مقصود، لا عبر انهيار التطبيق.
+      </p>
+    </section>
+
+    <section class="card cs-section cs-wide" aria-labelledby="cs-offline">
+      <h2 id="cs-offline">العمل دون اتصال</h2>
+      <h3>يعمل في الطريق ويتزامن مع الخادم</h3>
+      <ol class="cs-steps">
+        <li>
+          <h4>التسجيل في الميدان</h4>
+          <p>يسجّل المندوبون الزيارات والمنتجات والعينات والوصفات أينما كانوا.</p>
+        </li>
+        <li>
+          <h4>تخزين مشفّر</h4>
+          <p>تُحفظ البيانات على الجهاز في SQLite مشفّرة بـSQLCipher، والقيم الحساسة في <code>flutter_secure_storage</code>.</p>
+        </li>
+        <li>
+          <h4>المزامنة مع الـAPI</h4>
+          <p>تتزامن قاعدة البيانات المحلية مع الخادم عبر REST API.</p>
+        </li>
+        <li>
+          <h4>تتبّع الأخطاء</h4>
+          <p>سجلات Crashlytics تتتبّع عمليات المزامنة الفاشلة، لاكتشاف مشاكل الميدان وإصلاحها.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card cs-section cs-wide" aria-labelledby="cs-roles-title">
+      <h2 id="cs-roles-title">الأدوار والميزات</h2>
+      <h3>تطبيق واحد بأربعة أدوار</h3>
+      <p>يرى كل مستخدم ما يناسب دوره: مندوب طبي، أو أحد مستويات الإشراف الثلاثة.</p>
+      <div class="cs-roles">
+        <div class="cs-role">
+          <h4>مندوب طبي</h4>
+          <ul class="cs-list">
+            <li>الأطباء والمستشفيات والصيدليات حسب المنطقة أو الاختصاص</li>
+            <li>الزيارات مع المنتجات والعينات</li>
+            <li>خطة المنتجات النشطة: الكميات والفترة</li>
+            <li>الوصفات الطبية: إضافة وتعديل وعرض</li>
+            <li>إشعارات محلية</li>
+          </ul>
+        </div>
+        <div class="cs-role">
+          <h4>المشرفون <span dir="ltr">Senior · Team Leader · Supervisor</span></h4>
+          <ul class="cs-list">
+            <li>تقارير الزيارات</li>
+            <li>إدارة الخطط ومراجعتها</li>
+            <li>تقرير المخزون والبحث عن الأطباء</li>
+            <li>ملفات المندوبين</li>
+            <li>لوحة تحكم إدارية</li>
+          </ul>
+        </div>
+      </div>
+      <p class="cs-muted">العربية (من اليمين إلى اليسار) والإنكليزية في كامل التطبيق.</p>
+    </section>
+
+    <section class="card cs-section" aria-labelledby="cs-quality">
+      <h2 id="cs-quality">الجودة</h2>
+      <h3>قواعد تفرضها الاختبارات</h3>
+      <p>اختبارات معمارية تفحص الكود آلياً، فتبقى البنية نظيفة مع نمو التطبيق:</p>
+      <ul class="cs-list">
+        <li>عزل الطبقات</li>
+        <li>اصطلاحات التسمية</li>
+        <li>منع استدعاءات <code>print()</code></li>
+        <li>معالجة كل أحداث BLoC</li>
+        <li>تحرير الموارد</li>
+        <li>نماذج غير قابلة للتعديل</li>
+      </ul>
+      <p class="cs-muted">
+        إضافة إلى اختبارات وحدة للمستودعات والشبكة والـBLoC، وFirebase Analytics
+        وCrashlytics في بيئة الإنتاج، وCodemagic للـCI/CD.
+      </p>
+    </section>
+
+    <section class="card cs-section" aria-labelledby="cs-outcome">
+      <h2 id="cs-outcome">النتيجة</h2>
+      <h3>قيد الاستخدام اليومي</h3>
+      <ul class="cs-list">
+        <li>نُشر على App Store كتطبيق داخلي، ونسخة Android توزَّع داخل الشركة.</li>
+        <li>يستخدمه أكثر من 200 مندوب طبي و40 مديراً في مدن مختلفة.</li>
+        <li>حوالي 100 حالة استخدام لأربعة أدوار، بالعربية والإنكليزية.</li>
+      </ul>
+    </section>
+
+    <section class="card cs-section cs-wide" aria-labelledby="cs-stack">
+      <h2 id="cs-stack">التقنيات</h2>
+      <ul class="cs-stack">
+        <li>Flutter</li>
+        <li>Dart</li>
+        <li>BLoC</li>
+        <li>get_it</li>
+        <li>dartz</li>
+        <li>freezed</li>
+        <li>json_serializable</li>
+        <li>Dio</li>
+        <li>Retrofit</li>
+        <li>SQLCipher</li>
+        <li>flutter_secure_storage</li>
+        <li>easy_localization</li>
+        <li>Firebase Analytics</li>
+        <li>Crashlytics</li>
+        <li>Codemagic</li>
+      </ul>
+    </section>
+
+    <nav class="card cs-next cs-wide" aria-label="المزيد">
+      <a href="../#work">→ العودة إلى أعمالي</a>
+      <a href="../../assets/Sedra-Alkhateeb-CV.pdf" download hreflang="en">تحميل السيرة الذاتية</a>
+    </nav>
+
+  </main>
+
+  <footer id="contact">
+    <h2>تواصل</h2>
+    <address>
+      <ul>
+        <li><a href="mailto:engsedraalkhateeb@gmail.com">engsedraalkhateeb@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sedra-alkhateeb" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/SedraAlkateb/" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </address>
+    <p><small>© <time datetime="2026">2026</time> سيدرا الخطيب</small></p>
+  </footer>
+
+</body>
+</html>
