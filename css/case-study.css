@@ -1,0 +1,453 @@
+/* Case study pages (Domina App, and later DoForma).
+   Loaded after style.css: reuses its colors, fonts, cards, header and footer,
+   and only adds what a long-form project page needs. */
+
+
+/* ---------- 1. Layout ---------- */
+
+/* style.css gives the home page's main named grid areas from 1024px.
+   This page has its own simpler grid, so those areas are cleared here. */
+main.cs-main {
+  grid-template-areas: none;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+
+@media (min-width: 900px) {
+  main.cs-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cs-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Every section tile: a column of blocks with even spacing */
+.cs-section {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* Small label at the top of a tile (same look as the home page tiles) */
+.cs-section > h2 {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cs-section h3 {
+  font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+  letter-spacing: -0.03em;
+}
+
+.cs-section p {
+  max-width: 68ch;
+}
+
+/* style.css draws "h3 + p" as a small metadata line;
+   on this page the text after a title is the main paragraph */
+.cs-section h3 + p {
+  font-size: 1rem;
+  letter-spacing: normal;
+  color: var(--text);
+}
+
+.cs-muted {
+  color: var(--muted);
+}
+
+/* Code words (package names, types) */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+/* Bullet lists: a small red square instead of the browser's dot */
+.cs-list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cs-list li {
+  position: relative;
+  padding-inline-start: 1.125rem;
+}
+
+.cs-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.62em;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+
+
+/* ---------- 2. Hero: the dark poster tile, like the featured project ---------- */
+
+.cs-hero {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+  border-color: var(--cover-border);
+  background: var(--cover-bg);
+  color: var(--cover-text);
+}
+
+.cs-back {
+  justify-self: start;
+  padding-block: 0.3rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--cover-muted);
+  text-decoration: none;
+}
+
+.cs-back:hover {
+  color: var(--cover-accent);
+}
+
+.cs-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cover-accent);
+}
+
+.cs-hero h1 {
+  font-size: clamp(2.25rem, 1.4rem + 4vw, 4rem);
+  letter-spacing: -0.04em;
+}
+
+.cs-hero h1 span {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: clamp(1.125rem, 1rem + 0.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--cover-muted);
+}
+
+.cs-tags {
+  font-size: 0.9375rem;
+  color: var(--cover-muted);
+}
+
+.cs-lede {
+  max-width: 60ch;
+  font-size: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  color: rgb(255 255 255 / 0.88);
+}
+
+/* Key numbers: a row of cells divided by thin lines */
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--cover-line);
+  border-radius: var(--radius-sm);
+  background: var(--cover-line);
+}
+
+/* The number (dd) shows above its label (dt), but is read after it */
+.cs-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 1rem 1.125rem;
+  background: var(--cover-bg);
+}
+
+.cs-facts dd {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* Phones: 2 per row; an odd last cell takes the whole row, so no empty cell shows */
+.cs-facts > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 720px) {
+  .cs-facts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .cs-facts > div:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
+.cs-facts > div:first-child dd {
+  color: var(--cover-accent);
+}
+
+.cs-facts dt {
+  font-size: 0.875rem;
+  color: var(--cover-muted);
+}
+
+
+/* ---------- 3. NDA note ---------- */
+
+.cs-note {
+  border-inline-start: 4px solid var(--accent);
+  color: var(--muted);
+}
+
+.cs-note strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+
+/* ---------- 4. Architecture diagram (HTML, so it reflows on phones) ---------- */
+
+.cs-arch {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.cs-layer {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.cs-layer h4 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  font-size: 1.0625rem;
+}
+
+.cs-layer h4 small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.cs-layer p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* Domain is the core: the one layer drawn in red */
+.cs-layer-core {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+.cs-layer-core h4 {
+  color: var(--accent);
+}
+
+/* Arrows between layers, with what the arrow means */
+.cs-arrow {
+  justify-self: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.cs-sources {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+@media (min-width: 600px) {
+  .cs-sources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cs-source {
+  padding: 0.75rem 0.875rem;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+.cs-source b {
+  display: block;
+  font-weight: 600;
+}
+
+.cs-arch figcaption {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* One request, end to end: chips joined by arrows */
+.cs-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cs-flow li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cs-flow li + li::before {
+  content: "→";
+  color: var(--muted);
+}
+
+.cs-flow span {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+
+/* ---------- 5. Numbered steps (offline flow) ---------- */
+
+.cs-steps {
+  display: grid;
+  gap: var(--gap);
+  counter-reset: step;
+}
+
+@media (min-width: 720px) {
+  .cs-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .cs-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.cs-steps li {
+  counter-increment: step;
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.cs-steps li::before {
+  content: counter(step, decimal-leading-zero);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cs-steps h4 {
+  font-size: 1rem;
+}
+
+.cs-steps p {
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+
+/* ---------- 6. Roles: two boxes side by side ---------- */
+
+.cs-roles {
+  display: grid;
+  gap: var(--gap);
+}
+
+@media (min-width: 720px) {
+  .cs-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.cs-role {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+  padding: 1rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.cs-role h4 {
+  font-size: 1.0625rem;
+}
+
+.cs-role h4 span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+
+/* ---------- 7. Tech stack chips ---------- */
+
+.cs-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cs-stack li {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+
+/* ---------- 8. Bottom links ---------- */
+
+.cs-next {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.cs-next a {
+  display: inline-block;
+  padding-block: 0.3rem;
+  font-weight: 500;
+  text-decoration: none;
+}
